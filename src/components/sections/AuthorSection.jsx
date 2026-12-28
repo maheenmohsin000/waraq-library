@@ -352,18 +352,22 @@ export default function AuthorSection() {
           <div className="author-cta">
 
             <MagneticButton
-              href="/about"
-              className="btn-primary author-button"
-              strength={0.2}
-            >
-              <span>مصنفہ کے بارے میں مزید جانیے</span>
+  href="/about"
+  className="btn-primary author-button"
+  strength={0.2}
+  onNavigate={(event) => {
+    event.preventDefault();
+    window.location.assign("/about");
+  }}
+>
+  <span>مصنفہ کے بارے میں مزید جانیے</span>
 
-              <ArrowUpLeft
-                size={21}
-                strokeWidth={1.6}
-                aria-hidden="true"
-              />
-            </MagneticButton>
+  <ArrowUpLeft
+    size={21}
+    strokeWidth={1.6}
+    aria-hidden="true"
+  />
+</MagneticButton>
 
           </div>
 
