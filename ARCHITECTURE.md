@@ -1,4 +1,4 @@
-# WARAQ — Design System
+# WARAQ — System Architecture
 
 ## Creative Direction
 

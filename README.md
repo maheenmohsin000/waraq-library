@@ -278,7 +278,27 @@ Performance improvements include:
 - Native CSS scroll progress animations
 - Reduced layout shifts
 
-Further performance optimization is ongoing.
+### Production Performance Results
+
+Measured using Google PageSpeed Insights on the deployed homepage.
+
+| Metric | Mobile | Desktop |
+|---|---:|---:|
+| Performance Score | 94 | 96 |
+| First Contentful Paint | 1.1s | 0.3s |
+| Largest Contentful Paint | 2.6s | 0.7s |
+| Total Blocking Time | 70ms | 10ms |
+| Cumulative Layout Shift | 0.08 | 0.002 |
+| Speed Index | 2.8s | 2.0s |
+
+### Mobile Lighthouse Audit
+
+- Accessibility — 100/100
+- Best Practices — 100/100
+- SEO — 100/100
+
+The deployed homepage exceeded the performance target
+of 90 on both mobile and desktop in the recorded lab tests.
 
 ---
 
