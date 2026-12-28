@@ -1,0 +1,66 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="400"
+  height="400"
+  viewBox="0 0 400 400"
+>
+  <defs>
+
+    <!-- Fine paper grain -->
+    <filter id="paperGrain">
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.85"
+        numOctaves="4"
+        seed="15"
+        stitchTiles="stitch"
+      />
+
+      <feColorMatrix
+        type="saturate"
+        values="0"
+      />
+    </filter>
+
+    <!-- Natural paper fibers -->
+    <filter id="paperFibers">
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.04 0.35"
+        numOctaves="3"
+        seed="8"
+        stitchTiles="stitch"
+      />
+
+      <feColorMatrix
+        type="saturate"
+        values="0"
+      />
+    </filter>
+
+  </defs>
+
+  <!-- Warm ivory base -->
+  <rect
+    width="400"
+    height="400"
+    fill="#F5F0E6"
+  />
+
+  <!-- Fine grain layer -->
+  <rect
+    width="400"
+    height="400"
+    filter="url(#paperGrain)"
+    opacity="0.12"
+  />
+
+  <!-- Fiber layer -->
+  <rect
+    width="400"
+    height="400"
+    filter="url(#paperFibers)"
+    opacity="0.06"
+  />
+
+</svg>

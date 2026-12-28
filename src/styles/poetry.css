@@ -1,0 +1,1192 @@
+/* ==========================================
+   WARAQ — CINEMATIC POETRY EXHIBITION
+========================================== */
+
+.poetry-section {
+  position: relative;
+  isolation: isolate;
+
+  width: calc(100% - 40px);
+
+  margin-inline: auto;
+
+  padding-block: clamp(85px, 8vw, 140px);
+
+  overflow: hidden;
+
+  background-color: #401321;
+  color: var(--color-ivory);
+
+  border-radius: 24px;
+
+  direction: rtl;
+  text-align: center;
+}
+
+/* ==========================================
+   CINEMATIC BACKGROUND
+========================================== */
+
+.poetry-background {
+  position: absolute;
+  inset: 0;
+
+  z-index: -2;
+
+  background:
+    radial-gradient(
+      ellipse at 50% 35%,
+      rgba(132, 50, 70, 0.55),
+      transparent 68%
+    ),
+    linear-gradient(
+      135deg,
+      #32101a 0%,
+      #571b2b 50%,
+      #2b0d17 100%
+    );
+
+  pointer-events: none;
+}
+
+/* Paper texture */
+
+.poetry-background::after {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  background-image: url("/images/textures/paper.svg");
+  background-repeat: repeat;
+  background-size: 400px 400px;
+
+  opacity: 0.09;
+
+  mix-blend-mode: soft-light;
+
+  pointer-events: none;
+}
+
+/* ==========================================
+   DECORATIVE GOLDEN CIRCLES
+========================================== */
+
+.poetry-orbit {
+  position: absolute;
+
+  width: clamp(450px, 65vw, 1100px);
+  aspect-ratio: 1;
+
+  border: 1px solid rgba(216, 194, 148, 0.13);
+  border-radius: 50%;
+
+  pointer-events: none;
+}
+
+.poetry-orbit::before,
+.poetry-orbit::after {
+  content: "";
+
+  position: absolute;
+
+  border: 1px solid rgba(216, 194, 148, 0.08);
+  border-radius: 50%;
+}
+
+.poetry-orbit::before {
+  inset: 35px;
+}
+
+.poetry-orbit::after {
+  inset: 75px;
+}
+
+.poetry-orbit-one {
+  top: -55%;
+  right: -25%;
+}
+
+.poetry-orbit-two {
+  bottom: -55%;
+  left: -25%;
+}
+
+/* ==========================================
+   MAIN CONTAINER
+========================================== */
+
+.poetry-container {
+  position: relative;
+
+  width: 100%;
+  max-width: 1350px;
+
+  margin-inline: auto;
+
+  padding-inline: clamp(25px, 6vw, 90px);
+
+  z-index: 2;
+}
+
+/* ==========================================
+   SECTION HEADING
+========================================== */
+
+.poetry-section-heading {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+
+  margin-bottom: 28px;
+}
+
+.poetry-eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 16px;
+
+  color: #dec28a;
+
+  font-family: var(--font-urdu);
+  font-size: 1.05rem;
+
+  line-height: 2.6;
+
+  margin-bottom: 10px;
+}
+
+.poetry-gold-line {
+  display: block;
+
+  width: 65px;
+  height: 1px;
+
+  background-color: rgba(222, 194, 138, 0.7);
+}
+
+.poetry-section-heading h2 {
+  margin: 0;
+
+  font-family: var(--font-urdu);
+  font-size: clamp(2.5rem, 4.5vw, 4.8rem);
+  font-weight: 400;
+
+  line-height: 2.2;
+
+  color: #fff9ed;
+}
+
+/* ==========================================
+   OVERSIZED QUOTATION MARK
+========================================== */
+
+.poetry-quote-icon {
+  position: absolute;
+
+  top: 21%;
+  right: 8%;
+
+  z-index: -1;
+
+  color: #d8bc80;
+
+  opacity: 0.16;
+
+  pointer-events: none;
+}
+
+.poetry-quote-icon svg {
+  width: clamp(140px, 18vw, 290px);
+  height: auto;
+
+  transform: rotate(180deg);
+}
+
+/* ==========================================
+   POETRY DISPLAY STAGE
+========================================== */
+
+.poetry-stage {
+  position: relative;
+
+  width: 100%;
+  max-width: 1000px;
+
+  margin-inline: auto;
+}
+
+.poetry-display {
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  min-height: 500px;
+
+  padding-block: 20px;
+}
+
+/* Poetry category */
+
+.poetry-category {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  min-width: 90px;
+
+  padding: 5px 25px 10px;
+
+  border: 1px solid rgba(216, 194, 148, 0.4);
+  border-radius: 100px;
+
+  color: #e5c990;
+
+  font-family: var(--font-urdu);
+  font-size: 0.95rem;
+
+  line-height: 2.3;
+}
+
+/* Poetry title */
+
+.poetry-title {
+  margin: 18px 0;
+
+  color: #e5ca91;
+
+  font-family: var(--font-urdu);
+  font-size: clamp(1.5rem, 2.3vw, 2.3rem);
+  font-weight: 400;
+
+  line-height: 2.4;
+}
+
+/* ==========================================
+   NASTALIQ POETRY
+========================================== */
+
+.poetry-verses {
+  width: 100%;
+
+  margin: 0;
+  padding: 0;
+
+  border: none;
+
+  text-align: center;
+}
+
+.poetry-verses .poetry-stanza {
+  margin: 0;
+
+  padding: 10px 0;
+
+  font-family: var(--font-urdu);
+
+  font-size: clamp(1.45rem, 2.35vw, 2.5rem);
+  font-weight: 400;
+
+  line-height: 2.65;
+  letter-spacing: normal;
+
+  color: #fffaf0;
+
+  text-align: center;
+
+  text-wrap: balance;
+
+  text-shadow: 0 3px 20px rgba(0, 0, 0, 0.15);
+}
+
+.poetry-stanza + .poetry-stanza {
+  margin-top: 10px;
+}
+
+/* ==========================================
+   AUTHOR INFORMATION
+========================================== */
+
+.poetry-author {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 20px;
+
+  margin-top: 35px;
+
+  font-family: var(--font-urdu);
+  font-size: 1.3rem;
+
+  color: #e4c88f;
+
+  line-height: 2.5;
+}
+
+.poetry-author-line {
+  width: 50px;
+  height: 1px;
+
+  background-color: rgba(216, 194, 148, 0.55);
+}
+
+/* Associated book */
+
+.poetry-book-link {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 12px;
+
+  margin-top: 8px;
+
+  padding: 4px 12px 9px;
+
+  font-family: var(--font-urdu);
+  font-size: 1rem;
+
+  color: rgba(245, 240, 230, 0.8);
+
+  line-height: 2.5;
+
+  text-decoration: none;
+
+  transition: color 0.35s ease;
+}
+
+.poetry-book-link svg {
+  transition:
+    transform 0.45s var(--ease-premium);
+}
+
+.poetry-book-link:hover {
+  color: #e4c88f;
+}
+
+.poetry-book-link:hover svg {
+  transform: translate(-4px, -4px);
+}
+
+/* ==========================================
+   COPY, BOOKMARK AND SHARE
+========================================== */
+
+.poetry-actions {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 14px;
+
+  margin-top: 25px;
+}
+
+.poetry-action-btn {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  width: 54px;
+  height: 54px;
+
+  padding: 0;
+
+  color: var(--color-ivory);
+
+  background-color: rgba(255, 255, 255, 0.025);
+
+  border: 1px solid rgba(216, 194, 148, 0.4);
+  border-radius: 50%;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.45s var(--ease-premium),
+    background-color 0.35s ease,
+    color 0.35s ease,
+    border-color 0.35s ease;
+}
+
+.poetry-action-btn:hover {
+  transform: translateY(-5px);
+
+  background-color: #e1c58c;
+  border-color: #e1c58c;
+
+  color: #421321;
+}
+
+.poetry-action-btn:active {
+  transform: scale(0.9);
+}
+
+/* Saved bookmark */
+
+.poetry-action-btn.is-saved {
+  background-color: #e1c58c;
+
+  border-color: #e1c58c;
+
+  color: #421321;
+}
+
+.poetry-action-btn.is-saved svg {
+  animation: bookmarkPop 0.45s ease;
+}
+
+@keyframes bookmarkPop {
+  0% {
+    transform: scale(0.65);
+  }
+
+  60% {
+    transform: scale(1.25);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Urdu feedback */
+
+.poetry-feedback {
+  display: flex;
+
+  justify-content: center;
+  align-items: center;
+
+  min-height: 55px;
+
+  margin-top: 8px;
+
+  color: #e6cb94;
+
+  font-family: var(--font-urdu);
+  font-size: 0.95rem;
+
+  line-height: 2.5;
+}
+
+/* ==========================================
+   SLIDER NAVIGATION
+========================================== */
+
+.poetry-controls {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 35px;
+
+  margin-top: 20px;
+}
+
+.poetry-arrow {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  width: 58px;
+  height: 58px;
+
+  padding: 0;
+
+  color: #f5f0e6;
+
+  background-color: transparent;
+
+  border: 1px solid rgba(216, 194, 148, 0.5);
+  border-radius: 50%;
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.4s ease,
+    color 0.4s ease,
+    transform 0.5s var(--ease-premium);
+}
+
+.poetry-arrow:hover {
+  background-color: #e1c58c;
+  color: #421321;
+
+  transform: scale(1.1);
+}
+
+.poetry-arrow:active {
+  transform: scale(0.92);
+}
+
+/* ==========================================
+   ANIMATED PAGINATION
+========================================== */
+
+.poetry-pagination {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 20px;
+}
+
+.poetry-current {
+  color: #e1c58c;
+
+  font-family: var(--font-urdu);
+  font-size: 1.5rem;
+
+  line-height: 2;
+}
+
+.poetry-total {
+  color: rgba(245, 240, 230, 0.75);
+
+  font-size: 1rem;
+
+  line-height: 2;
+}
+
+.poetry-progress-track {
+  position: relative;
+
+  display: block;
+
+  width: 150px;
+  height: 2px;
+
+  background-color: rgba(245, 240, 230, 0.18);
+
+  overflow: hidden;
+}
+
+.poetry-progress-fill {
+  position: absolute;
+
+  top: 0;
+  right: 0;
+
+  display: block;
+
+  height: 100%;
+
+  background-color: #e1c58c;
+
+  transition:
+    width 0.7s var(--ease-premium);
+}
+
+/* ==========================================
+   POETRY ARCHIVE LINK
+========================================== */
+
+.poetry-footer {
+  display: flex;
+
+  justify-content: center;
+  align-items: center;
+
+  margin-top: 55px;
+}
+
+.poetry-archive-link {
+  position: relative;
+
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 18px;
+
+  padding: 8px 10px 15px;
+
+  color: #e1c58c;
+
+  font-family: var(--font-urdu);
+  font-size: 1.1rem;
+
+  line-height: 2.4;
+
+  text-decoration: none;
+}
+
+.poetry-archive-link::after {
+  content: "";
+
+  position: absolute;
+
+  right: 0;
+  bottom: 5px;
+
+  width: 100%;
+  height: 1px;
+
+  background-color: #d8bc80;
+
+  transform: scaleX(0.4);
+  transform-origin: center;
+
+  transition:
+    transform 0.6s var(--ease-premium);
+}
+
+.poetry-archive-link:hover::after {
+  transform: scaleX(1);
+}
+
+.poetry-archive-link svg {
+  transition:
+    transform 0.45s var(--ease-premium);
+}
+
+.poetry-archive-link:hover svg {
+  transform: translate(-5px, -5px);
+}
+
+/* ==========================================
+   ACCESSIBILITY
+========================================== */
+
+.poetry-section :focus-visible {
+  outline: 2px solid #e1c58c;
+  outline-offset: 6px;
+
+  box-shadow: none;
+}
+
+/* ==========================================
+   TABLET RESPONSIVE
+========================================== */
+
+@media (max-width: 1024px) {
+  .poetry-section {
+    width: calc(100% - 28px);
+
+    padding-block: 80px;
+
+    border-radius: 20px;
+  }
+
+  .poetry-container {
+    padding-inline: 40px;
+  }
+
+  .poetry-display {
+    min-height: 430px;
+  }
+
+  .poetry-verses .poetry-stanza {
+    font-size: clamp(1.4rem, 3.3vw, 2rem);
+
+    line-height: 2.6;
+  }
+
+  .poetry-quote-icon {
+    right: 3%;
+
+    opacity: 0.12;
+  }
+}
+
+/* ==========================================
+   MOBILE RESPONSIVE
+========================================== */
+
+@media (max-width: 600px) {
+  .poetry-section {
+    width: calc(100% - 20px);
+
+    padding-block: 60px;
+
+    border-radius: 18px;
+  }
+
+  .poetry-container {
+    padding-inline: 19px;
+  }
+
+  .poetry-section-heading {
+    margin-bottom: 15px;
+  }
+
+  .poetry-eyebrow {
+    gap: 10px;
+
+    font-size: 0.9rem;
+  }
+
+  .poetry-gold-line {
+    width: 35px;
+  }
+
+  .poetry-section-heading h2 {
+    font-size: 2.5rem;
+
+    line-height: 2.3;
+  }
+
+  .poetry-quote-icon {
+    top: 20%;
+    right: 4%;
+
+    opacity: 0.1;
+  }
+
+  .poetry-quote-icon svg {
+    width: 110px;
+  }
+
+  .poetry-display {
+    min-height: 390px;
+
+    padding-block: 10px;
+  }
+
+  .poetry-category {
+    min-width: 75px;
+
+    padding: 4px 20px 8px;
+
+    font-size: 0.85rem;
+  }
+
+  .poetry-title {
+    font-size: 1.5rem;
+
+    margin-block: 15px;
+  }
+
+  .poetry-verses .poetry-stanza {
+    font-size: clamp(1.05rem, 4.2vw, 1.4rem);
+
+    line-height: 2.9;
+
+    padding-block: 8px;
+  }
+
+  .poetry-author {
+    gap: 12px;
+
+    margin-top: 25px;
+
+    font-size: 1.1rem;
+  }
+
+  .poetry-author-line {
+    width: 30px;
+  }
+
+  .poetry-book-link {
+    font-size: 0.9rem;
+  }
+
+  .poetry-actions {
+    gap: 12px;
+
+    margin-top: 20px;
+  }
+
+  .poetry-action-btn {
+    width: 48px;
+    height: 48px;
+  }
+
+  .poetry-feedback {
+    min-height: 48px;
+
+    font-size: 0.85rem;
+  }
+
+  .poetry-controls {
+    gap: 20px;
+
+    margin-top: 10px;
+  }
+
+  .poetry-arrow {
+    width: 48px;
+    height: 48px;
+
+    flex-shrink: 0;
+  }
+
+  .poetry-arrow svg {
+    width: 21px;
+    height: 21px;
+  }
+
+  .poetry-pagination {
+    gap: 12px;
+  }
+
+  .poetry-progress-track {
+    width: 75px;
+  }
+
+  .poetry-current {
+    font-size: 1.2rem;
+  }
+
+  .poetry-total {
+    font-size: 0.9rem;
+  }
+
+  .poetry-footer {
+    margin-top: 35px;
+  }
+
+  .poetry-archive-link {
+    font-size: 1rem;
+  }
+}
+
+/* ==========================================
+   SMALL MOBILE
+========================================== */
+
+@media (max-width: 350px) {
+  .poetry-container {
+    padding-inline: 14px;
+  }
+
+  .poetry-section-heading h2 {
+    font-size: 2.1rem;
+  }
+
+  .poetry-verses .poetry-stanza {
+    font-size: 1rem;
+
+    line-height: 2.8;
+  }
+
+  .poetry-controls {
+    gap: 12px;
+  }
+
+  .poetry-progress-track {
+    width: 50px;
+  }
+
+  .poetry-pagination {
+    gap: 8px;
+  }
+}
+
+/* ==========================================
+   REDUCED MOTION
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .poetry-action-btn.is-saved svg {
+    animation: none;
+  }
+
+  .poetry-action-btn:hover,
+  .poetry-arrow:hover,
+  .poetry-book-link:hover svg,
+  .poetry-archive-link:hover svg {
+    transform: none;
+  }
+
+  .poetry-progress-fill {
+    transition: none;
+  }
+}
+/* ==========================================
+   WARAQ — POETRY VISUAL REFINEMENT
+========================================== */
+
+/* Desktop composition */
+
+@media (min-width: 1200px) {
+  .poetry-section {
+    padding-block: 95px;
+  }
+
+  .poetry-container {
+    max-width: 1480px;
+  }
+
+  .poetry-section-heading {
+    margin-bottom: 18px;
+  }
+
+  .poetry-display {
+    min-height: 450px;
+  }
+
+  .poetry-verses .poetry-stanza {
+    font-size: clamp(2rem, 2.5vw, 2.8rem);
+    line-height: 2.5;
+  }
+
+  .poetry-quote-icon {
+    right: 4%;
+    top: 24%;
+
+    opacity: 0.09;
+  }
+
+  .poetry-author {
+    margin-top: 25px;
+  }
+
+  .poetry-footer {
+    margin-top: 40px;
+  }
+}
+
+/* ==========================================
+   EDITORIAL GOLDEN DECORATION
+========================================== */
+
+@media (min-width: 1200px) {
+  .poetry-section::before,
+  .poetry-section::after {
+    content: "";
+
+    position: absolute;
+
+    top: 50%;
+
+    width: clamp(250px, 27vw, 480px);
+    height: 80px;
+
+    background-image:
+      url("/images/decorative/golden-divider.svg");
+
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    opacity: 0.32;
+
+    pointer-events: none;
+
+    z-index: 0;
+  }
+
+  .poetry-section::before {
+    left: 7%;
+
+    transform: translate(-50%, -50%)
+      rotate(90deg);
+  }
+
+  .poetry-section::after {
+    right: 7%;
+
+    transform: translate(50%, -50%)
+      rotate(90deg);
+  }
+}
+
+/* Improved decorative circles */
+
+.poetry-orbit {
+  border-color: rgba(216, 194, 148, 0.16);
+}
+
+.poetry-orbit::before,
+.poetry-orbit::after {
+  border-color: rgba(216, 194, 148, 0.1);
+}
+
+/* ==========================================
+   INTERACTION REFINEMENT
+========================================== */
+
+.poetry-action-btn {
+  background-color: rgba(255, 255, 255, 0.045);
+
+  border-color: rgba(225, 197, 140, 0.48);
+}
+
+.poetry-action-btn.is-saved {
+  background-color: #e1c58c;
+
+  color: #421321;
+
+  border-color: #e1c58c;
+}
+
+.poetry-arrow {
+  border-color: rgba(225, 197, 140, 0.55);
+}
+
+.poetry-progress-track {
+  height: 2px;
+}
+
+.poetry-progress-fill {
+  background-color: #e5c990;
+}
+
+/* ==========================================
+   MOBILE TYPOGRAPHY REFINEMENT
+========================================== */
+
+@media (max-width: 600px) {
+  .poetry-section {
+    padding-block: 45px;
+
+    border-radius: 17px;
+  }
+
+  .poetry-container {
+    padding-inline: 20px;
+  }
+
+  .poetry-section-heading {
+    margin-bottom: 10px;
+  }
+
+  .poetry-eyebrow {
+    margin-bottom: 4px;
+
+    font-size: 0.85rem;
+
+    gap: 10px;
+  }
+
+  .poetry-section-heading h2 {
+    font-size: 2.3rem;
+
+    line-height: 2.15;
+  }
+
+  .poetry-quote-icon {
+    top: 18%;
+    right: 4%;
+
+    opacity: 0.075;
+  }
+
+  .poetry-quote-icon svg {
+    width: 85px;
+  }
+
+  .poetry-display {
+    min-height: 350px;
+
+    padding-block: 5px;
+  }
+
+  .poetry-category {
+    min-width: 70px;
+
+    padding: 3px 18px 7px;
+
+    font-size: 0.82rem;
+  }
+
+  .poetry-title {
+    margin-block: 12px;
+
+    font-size: 1.45rem;
+
+    line-height: 2.3;
+  }
+
+  .poetry-verses .poetry-stanza {
+    font-size: clamp(1.05rem, 4.4vw, 1.35rem);
+
+    line-height: 2.65;
+
+    padding-block: 5px;
+  }
+
+  .poetry-stanza + .poetry-stanza {
+    margin-top: 6px;
+  }
+
+  .poetry-author {
+    margin-top: 20px;
+
+    gap: 12px;
+
+    font-size: 1.05rem;
+  }
+
+  .poetry-book-link {
+    margin-top: 3px;
+
+    font-size: 0.9rem;
+  }
+
+  .poetry-actions {
+    margin-top: 15px;
+
+    gap: 14px;
+  }
+
+  .poetry-action-btn {
+    width: 46px;
+    height: 46px;
+  }
+
+  .poetry-feedback {
+    min-height: 42px;
+
+    margin-top: 5px;
+  }
+
+  .poetry-controls {
+    margin-top: 5px;
+
+    gap: 18px;
+  }
+
+  .poetry-arrow {
+    width: 46px;
+    height: 46px;
+  }
+
+  .poetry-footer {
+    margin-top: 28px;
+  }
+
+  .poetry-archive-link {
+    font-size: 0.95rem;
+  }
+}
+
+/* Small devices */
+
+@media (max-width: 350px) {
+  .poetry-container {
+    padding-inline: 14px;
+  }
+
+  .poetry-verses .poetry-stanza {
+    font-size: 1rem;
+
+    line-height: 2.7;
+  }
+
+  .poetry-controls {
+    gap: 12px;
+  }
+
+  .poetry-progress-track {
+    width: 45px;
+  }
+}

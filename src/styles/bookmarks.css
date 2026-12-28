@@ -1,0 +1,2080 @@
+/* ========================================
+   WARAQ — BOOKMARKS & READING HISTORY
+======================================== */
+
+.bookmarks-page {
+  position: relative;
+
+  min-height: 100vh;
+
+  padding-bottom: 120px;
+
+  background-color: var(--color-ivory);
+  background-image: url("/images/textures/paper.svg");
+
+  color: var(--color-ink);
+
+  overflow: clip;
+}
+
+.bookmarks-container {
+  position: relative;
+
+  width: min(90%, 1280px);
+
+  margin-inline: auto;
+
+  z-index: 1;
+}
+
+/* ========================================
+   DECORATIVE BACKGROUND
+======================================== */
+
+.bookmarks-watermark {
+  position: absolute;
+
+  top: 130px;
+  left: 2%;
+
+  font-family: var(--font-urdu);
+  font-size: clamp(16rem, 28vw, 36rem);
+  font-weight: 400;
+
+  line-height: 1.8;
+
+  color: var(--color-maroon);
+
+  opacity: 0.035;
+
+  pointer-events: none;
+  user-select: none;
+}
+
+.bookmarks-background-rings {
+  position: absolute;
+
+  top: -230px;
+  right: -250px;
+
+  width: 600px;
+  height: 600px;
+
+  pointer-events: none;
+}
+
+.bookmarks-background-rings span {
+  position: absolute;
+
+  inset: 0;
+
+  border: 1px solid rgba(180, 154, 101, 0.15);
+  border-radius: 50%;
+}
+
+.bookmarks-background-rings span:nth-child(2) {
+  inset: 25px;
+}
+
+.bookmarks-background-rings span:nth-child(3) {
+  inset: 50px;
+}
+
+/* ========================================
+   HERO SECTION
+======================================== */
+
+.bookmarks-hero {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding-top: clamp(150px, 13vw, 210px);
+  padding-bottom: 65px;
+
+  text-align: center;
+}
+
+.bookmarks-hero-content {
+  width: 100%;
+  max-width: 740px;
+
+  margin-inline: auto;
+}
+
+.bookmarks-eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 16px;
+
+  color: var(--color-maroon);
+
+  font-size: 1rem;
+  line-height: 2.5;
+}
+
+.bookmarks-eyebrow svg {
+  color: var(--color-gold);
+
+  flex-shrink: 0;
+}
+
+.bookmarks-eyebrow-line {
+  display: block;
+
+  width: 55px;
+  height: 1px;
+
+  background-color: var(--color-gold);
+
+  opacity: 0.65;
+}
+
+.bookmarks-hero h1 {
+  margin: 12px 0 18px;
+
+  font-family: var(--font-urdu);
+  font-size: clamp(3.5rem, 6.5vw, 6.5rem);
+  font-weight: 400;
+
+  line-height: 2;
+
+  color: var(--color-maroon);
+}
+
+.bookmarks-description {
+  max-width: 650px;
+
+  margin-inline: auto;
+
+  color: var(--color-muted);
+
+  font-size: clamp(1rem, 1.3vw, 1.2rem);
+
+  line-height: 2.8;
+}
+
+.bookmarks-hero-divider,
+.bookmarks-ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 17px;
+
+  color: var(--color-gold);
+}
+
+.bookmarks-hero-divider {
+  margin-top: 35px;
+}
+
+.bookmarks-hero-divider span,
+.bookmarks-ornament span {
+  display: block;
+
+  width: 85px;
+  height: 1px;
+
+  background-color: var(--color-gold);
+
+  opacity: 0.6;
+}
+
+/* ========================================
+   DASHBOARD
+======================================== */
+
+.bookmarks-dashboard {
+  position: relative;
+
+  width: 100%;
+
+  min-height: 450px;
+}
+
+/* ========================================
+   NAVIGATION TABS
+======================================== */
+
+.bookmarks-tabs {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-wrap: wrap;
+
+  gap: 15px;
+
+  padding: 28px 0;
+
+  border-top: 1px solid rgba(180, 154, 101, 0.3);
+  border-bottom: 1px solid rgba(180, 154, 101, 0.3);
+}
+
+.bookmarks-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 13px;
+
+  min-height: 62px;
+
+  padding: 8px 25px 13px;
+
+  background-color: transparent;
+
+  border: 1px solid var(--color-sand);
+  border-radius: 100px;
+
+  color: var(--color-ink);
+
+  font-family: var(--font-urdu);
+  font-size: 1rem;
+  font-weight: 400;
+
+  line-height: 2.5;
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.35s ease,
+    border-color 0.35s ease,
+    color 0.35s ease,
+    transform 0.45s var(--ease-premium);
+}
+
+.bookmarks-tab svg {
+  flex-shrink: 0;
+
+  color: var(--color-gold);
+
+  transition: color 0.35s ease;
+}
+
+.bookmarks-tab-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 28px;
+  height: 28px;
+
+  padding: 0 7px 3px;
+
+  border-radius: 50px;
+
+  background-color: rgba(180, 154, 101, 0.12);
+
+  color: var(--color-muted);
+
+  font-size: 0.8rem;
+  line-height: 1.8;
+
+  transition:
+    background-color 0.35s ease,
+    color 0.35s ease;
+}
+
+.bookmarks-tab.is-active {
+  background-color: var(--color-maroon);
+
+  border-color: var(--color-maroon);
+
+  color: var(--color-ivory);
+}
+
+.bookmarks-tab.is-active svg {
+  color: var(--color-gold-light);
+}
+
+.bookmarks-tab.is-active .bookmarks-tab-count {
+  background-color: rgba(255, 255, 255, 0.13);
+
+  color: var(--color-ivory);
+}
+
+@media (hover: hover) {
+  .bookmarks-tab:not(.is-active):hover {
+    background-color: rgba(100, 31, 50, 0.05);
+
+    border-color: var(--color-maroon);
+
+    color: var(--color-maroon);
+
+    transform: translateY(-3px);
+  }
+}
+
+/* ========================================
+   SECTION HEADER
+======================================== */
+
+.bookmarks-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 25px;
+
+  margin-top: 55px;
+  margin-bottom: 40px;
+}
+
+.bookmarks-section-header > div {
+  display: flex;
+  align-items: center;
+
+  flex-wrap: wrap;
+
+  gap: 25px;
+}
+
+.bookmarks-section-header h2 {
+  margin: 0;
+
+  color: var(--color-maroon);
+
+  font-size: clamp(1.8rem, 3vw, 2.8rem);
+  font-weight: 400;
+
+  line-height: 2.3;
+}
+
+.bookmarks-section-count {
+  padding-inline-start: 22px;
+
+  border-inline-start: 1px solid var(--color-sand);
+
+  color: var(--color-muted);
+
+  font-size: 0.95rem;
+  line-height: 2.5;
+}
+
+/* ========================================
+   COMMON BUTTONS
+======================================== */
+
+.bookmarks-primary-btn,
+.bookmarks-secondary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 13px;
+
+  min-height: 58px;
+
+  padding: 8px 28px 14px;
+
+  border: 1px solid var(--color-maroon);
+  border-radius: 100px;
+
+  font-family: var(--font-urdu);
+  font-size: 1rem;
+
+  line-height: 2.4;
+
+  text-decoration: none;
+  text-align: center;
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.35s ease,
+    color 0.35s ease,
+    transform 0.5s var(--ease-premium),
+    box-shadow 0.4s ease;
+}
+
+.bookmarks-primary-btn {
+  background-color: var(--color-maroon);
+  color: var(--color-ivory);
+}
+
+.bookmarks-secondary-btn {
+  background-color: transparent;
+  color: var(--color-maroon);
+}
+
+.bookmarks-primary-btn svg,
+.bookmarks-secondary-btn svg {
+  flex-shrink: 0;
+}
+
+.bookmarks-text-link {
+  position: relative;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 10px;
+
+  width: fit-content;
+
+  padding-bottom: 5px;
+
+  color: var(--color-maroon);
+
+  font-family: var(--font-urdu);
+  font-size: 1rem;
+
+  line-height: 2.5;
+
+  text-decoration: none;
+}
+
+.bookmarks-text-link::after {
+  content: "";
+
+  position: absolute;
+
+  bottom: 0;
+  right: 50%;
+
+  width: 32%;
+  height: 1px;
+
+  background-color: var(--color-gold);
+
+  transform: translateX(50%);
+
+  transition: width 0.5s var(--ease-premium);
+}
+
+.bookmarks-text-link svg {
+  flex-shrink: 0;
+
+  transition: transform 0.4s var(--ease-premium);
+}
+
+@media (hover: hover) {
+  .bookmarks-primary-btn:hover,
+  .bookmarks-secondary-btn:hover {
+    background-color: #4e1726;
+
+    color: var(--color-ivory);
+
+    transform: translateY(-3px);
+
+    box-shadow:
+      0 8px 24px rgba(100, 31, 50, 0.16);
+  }
+
+  .bookmarks-text-link:hover::after {
+    width: 100%;
+  }
+
+  .bookmarks-text-link:hover svg {
+    transform: translate(-3px, -3px);
+  }
+}
+
+/* ========================================
+   COMMON CARD INFORMATION
+======================================== */
+
+.bookmarks-card-meta {
+  display: flex;
+  align-items: center;
+
+  flex-wrap: wrap;
+
+  gap: 12px;
+
+  color: var(--color-muted);
+
+  font-size: 0.9rem;
+  line-height: 2.5;
+}
+
+.bookmarks-card-meta svg {
+  color: var(--color-gold);
+
+  flex-shrink: 0;
+}
+
+.bookmarks-card-meta span[aria-hidden="true"] {
+  color: var(--color-gold);
+
+  font-size: 0.65rem;
+}
+
+.bookmarks-card-author {
+  margin: 0;
+
+  color: var(--color-muted);
+
+  font-size: 1rem;
+  line-height: 2.5;
+}
+
+.bookmarks-date {
+  display: flex;
+  align-items: center;
+
+  gap: 9px;
+
+  color: var(--color-muted);
+
+  font-size: 0.85rem;
+  line-height: 2.5;
+}
+
+.bookmarks-date svg {
+  flex-shrink: 0;
+
+  color: var(--color-gold);
+}
+
+/* ========================================
+   CONTINUE READING
+======================================== */
+
+.continue-reading-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: 30px;
+}
+
+.continue-reading-card {
+  position: relative;
+
+  display: grid;
+  grid-template-columns: 155px minmax(0, 1fr);
+
+  align-items: center;
+
+  gap: 32px;
+
+  padding: 35px;
+
+  border: 1px solid rgba(180, 154, 101, 0.28);
+  border-radius: 24px;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.4),
+      rgba(180, 154, 101, 0.06)
+    );
+
+  transition:
+    border-color 0.4s ease,
+    box-shadow 0.5s ease,
+    transform 0.5s var(--ease-premium);
+}
+
+.continue-reading-cover {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 0;
+
+  perspective: 1000px;
+}
+
+.continue-reading-image {
+  width: 100%;
+  max-width: 155px;
+
+  height: auto;
+
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+
+  border-radius: 4px;
+
+  transform: rotate(-3deg) rotateY(8deg);
+
+  box-shadow:
+    4px 8px 18px rgba(28, 25, 23, 0.2),
+    8px 18px 32px rgba(28, 25, 23, 0.14);
+
+  transition:
+    transform 0.65s var(--ease-premium),
+    box-shadow 0.6s ease;
+}
+
+.continue-reading-info {
+  min-width: 0;
+}
+
+.continue-reading-info h3 {
+  margin: 5px 0;
+
+  color: var(--color-maroon);
+
+  font-size: clamp(1.65rem, 2.4vw, 2.2rem);
+  font-weight: 400;
+
+  line-height: 2.2;
+}
+
+.continue-reading-chapter {
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+
+  margin-top: 12px;
+
+  color: var(--color-ink);
+
+  font-size: 0.95rem;
+
+  line-height: 2.5;
+}
+
+.continue-reading-chapter svg {
+  flex-shrink: 0;
+
+  color: var(--color-gold);
+}
+
+.bookmarks-card-actions {
+  display: flex;
+  align-items: center;
+
+  flex-wrap: wrap;
+
+  gap: 18px;
+
+  margin-top: 22px;
+}
+
+.bookmarks-card-actions .bookmarks-primary-btn {
+  min-height: 50px;
+
+  padding: 6px 20px 11px;
+
+  font-size: 0.9rem;
+}
+
+.bookmarks-card-actions .bookmarks-text-link {
+  font-size: 0.9rem;
+}
+
+@media (hover: hover) {
+  .continue-reading-card:hover {
+    border-color: var(--color-gold);
+
+    transform: translateY(-5px);
+
+    box-shadow:
+      0 15px 40px rgba(28, 25, 23, 0.06);
+  }
+
+  .continue-reading-card:hover
+    .continue-reading-image {
+    transform: rotate(0deg) rotateY(0deg)
+      translateY(-6px);
+
+    box-shadow:
+      5px 12px 25px rgba(28, 25, 23, 0.22),
+      10px 22px 40px rgba(28, 25, 23, 0.16);
+  }
+}
+
+/* ========================================
+   READING PROGRESS
+======================================== */
+
+.bookmarks-progress {
+  width: 100%;
+
+  margin: 18px 0 12px;
+}
+
+.bookmarks-progress-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 12px;
+
+  margin-bottom: 10px;
+
+  color: var(--color-muted);
+
+  font-size: 0.85rem;
+  line-height: 2.3;
+}
+
+.bookmarks-progress-header span:last-child {
+  color: var(--color-maroon);
+
+  font-weight: 500;
+}
+
+.bookmarks-progress-track {
+  position: relative;
+
+  width: 100%;
+  height: 5px;
+
+  border-radius: 100px;
+
+  background-color: rgba(180, 154, 101, 0.22);
+
+  overflow: hidden;
+
+  direction: rtl;
+}
+
+.bookmarks-progress-fill {
+  height: 100%;
+
+  margin-inline-end: auto;
+
+  border-radius: inherit;
+
+  background: linear-gradient(
+    to left,
+    var(--color-maroon),
+    var(--color-gold)
+  );
+
+  transition: width 0.8s var(--ease-premium);
+}
+
+/* ========================================
+   SAVED BOOKS
+======================================== */
+
+.saved-books-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
+
+  column-gap: 30px;
+  row-gap: 65px;
+}
+
+.saved-book-card {
+  position: relative;
+
+  min-width: 0;
+
+  text-align: center;
+}
+
+.saved-book-cover {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  aspect-ratio: 0.85;
+
+  padding: 35px 25px;
+
+  border: 1px solid rgba(180, 154, 101, 0.18);
+  border-radius: 20px;
+
+  background-color: rgba(100, 78, 44, 0.035);
+
+  transition:
+    background-color 0.45s ease,
+    border-color 0.45s ease;
+}
+
+.saved-book-cover > a {
+  display: block;
+
+  width: 72%;
+
+  perspective: 1000px;
+}
+
+.saved-book-image {
+  display: block;
+
+  width: 100%;
+  height: auto;
+
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+
+  border-radius: 4px;
+
+  transform: rotate(-3deg) rotateY(8deg);
+
+  box-shadow:
+    3px 8px 16px rgba(28, 25, 23, 0.18),
+    6px 18px 30px rgba(28, 25, 23, 0.16);
+
+  transition:
+    transform 0.7s var(--ease-premium),
+    box-shadow 0.6s ease;
+}
+
+.saved-book-card:nth-child(even)
+  .saved-book-image {
+  transform: rotate(3deg) rotateY(-8deg);
+}
+
+.saved-book-info {
+  padding-top: 22px;
+}
+
+.saved-book-info .bookmarks-card-meta {
+  justify-content: center;
+}
+
+.saved-book-info h3 {
+  margin: 4px 0;
+
+  color: var(--color-ink);
+
+  font-size: clamp(1.5rem, 2.3vw, 2rem);
+  font-weight: 400;
+
+  line-height: 2.3;
+}
+
+.saved-book-info h3 a {
+  color: inherit;
+
+  text-decoration: none;
+
+  transition: color 0.35s ease;
+}
+
+.saved-book-info .bookmarks-text-link {
+  margin-top: 10px;
+}
+
+@media (hover: hover) {
+  .saved-book-card:hover .saved-book-cover {
+    background-color: rgba(180, 154, 101, 0.1);
+
+    border-color: rgba(180, 154, 101, 0.45);
+  }
+
+  .saved-book-card:hover .saved-book-image {
+    transform: translateY(-13px)
+      rotate(0deg)
+      rotateY(0deg);
+
+    box-shadow:
+      5px 12px 25px rgba(28, 25, 23, 0.2),
+      8px 24px 38px rgba(28, 25, 23, 0.19);
+  }
+
+  .saved-book-card:hover h3 {
+    color: var(--color-maroon);
+  }
+}
+
+/* ========================================
+   REMOVE BOOKMARK BUTTON
+======================================== */
+
+.bookmarks-remove-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  width: 44px;
+  height: 44px;
+
+  padding: 0;
+
+  border: 1px solid rgba(100, 31, 50, 0.15);
+  border-radius: 50%;
+
+  background-color: var(--color-ivory);
+
+  color: var(--color-maroon);
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.35s ease,
+    color 0.35s ease,
+    transform 0.45s var(--ease-premium);
+}
+
+.saved-book-cover .bookmarks-remove-btn {
+  position: absolute;
+
+  top: 15px;
+  left: 15px;
+
+  z-index: 2;
+}
+
+.bookmarks-remove-btn svg {
+  fill: rgba(100, 31, 50, 0.12);
+}
+
+@media (hover: hover) {
+  .bookmarks-remove-btn:hover {
+    background-color: var(--color-maroon);
+
+    color: var(--color-ivory);
+
+    transform: translateY(-3px);
+  }
+}
+
+/* ========================================
+   SAVED POETRY
+======================================== */
+
+.saved-poetry-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: 32px;
+}
+
+.saved-poetry-card {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+
+  padding: 35px 42px;
+
+  border: 1px solid rgba(180, 154, 101, 0.3);
+  border-radius: 24px;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.38),
+      rgba(180, 154, 101, 0.055)
+    );
+
+  text-align: center;
+
+  transition:
+    transform 0.55s var(--ease-premium),
+    border-color 0.4s ease,
+    box-shadow 0.5s ease;
+}
+
+.saved-poetry-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 15px;
+}
+
+.saved-poetry-card h3 {
+  margin: 12px 0;
+
+  color: var(--color-maroon);
+
+  font-size: clamp(1.9rem, 3vw, 2.7rem);
+  font-weight: 400;
+
+  line-height: 2.3;
+}
+
+.bookmarks-ornament {
+  margin: 15px 0 30px;
+}
+
+.bookmarks-ornament span {
+  width: 55px;
+}
+
+.saved-poetry-verses {
+  flex: 1;
+
+  color: var(--color-ink);
+}
+
+.saved-poetry-verses p {
+  margin: 0;
+
+  font-size: clamp(1.05rem, 1.6vw, 1.3rem);
+
+  line-height: 2.8;
+}
+
+.saved-poetry-verses p:nth-child(2) {
+  margin-bottom: 18px;
+}
+
+.saved-poetry-author {
+  margin: 28px 0;
+
+  color: var(--color-muted);
+
+  font-size: 1rem;
+  line-height: 2.5;
+}
+
+.saved-poetry-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  flex-wrap: wrap;
+
+  gap: 15px;
+
+  padding-top: 22px;
+
+  border-top: 1px solid rgba(180, 154, 101, 0.3);
+}
+
+.saved-poetry-source {
+  display: inline-flex;
+  align-items: center;
+
+  gap: 10px;
+
+  color: var(--color-muted);
+
+  font-size: 0.95rem;
+  line-height: 2.5;
+
+  text-decoration: none;
+
+  transition: color 0.35s ease;
+}
+
+.saved-poetry-source svg {
+  color: var(--color-gold);
+}
+
+@media (hover: hover) {
+  .saved-poetry-card:hover {
+    transform: translateY(-5px);
+
+    border-color: var(--color-gold);
+
+    box-shadow:
+      0 15px 45px rgba(28, 25, 23, 0.06);
+  }
+
+  .saved-poetry-source:hover {
+    color: var(--color-maroon);
+  }
+}
+
+/* ========================================
+   READING HISTORY
+======================================== */
+
+.reading-history-list {
+  display: flex;
+  flex-direction: column;
+
+  gap: 22px;
+}
+
+.reading-history-card {
+  display: grid;
+
+  grid-template-columns:
+    90px minmax(0, 1fr) auto;
+
+  align-items: center;
+
+  gap: 35px;
+
+  padding: 28px 35px;
+
+  border: 1px solid rgba(180, 154, 101, 0.25);
+  border-radius: 20px;
+
+  background-color: rgba(255, 255, 255, 0.2);
+
+  transition:
+    border-color 0.4s ease,
+    background-color 0.4s ease;
+}
+
+.reading-history-cover {
+  display: block;
+
+  perspective: 800px;
+}
+
+.reading-history-cover img {
+  display: block;
+
+  width: 100%;
+  height: auto;
+
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+
+  border-radius: 3px;
+
+  box-shadow:
+    3px 6px 14px rgba(28, 25, 23, 0.18),
+    5px 12px 22px rgba(28, 25, 23, 0.1);
+
+  transform: rotate(-2deg);
+
+  transition: transform 0.5s var(--ease-premium);
+}
+
+.reading-history-info {
+  min-width: 0;
+}
+
+.reading-history-info h3 {
+  margin: 0;
+
+  color: var(--color-maroon);
+
+  font-size: 1.65rem;
+  font-weight: 400;
+
+  line-height: 2.3;
+}
+
+.reading-history-info h3 a {
+  color: inherit;
+
+  text-decoration: none;
+}
+
+.reading-history-info .bookmarks-progress {
+  max-width: 350px;
+
+  margin-bottom: 0;
+}
+
+.reading-history-actions {
+  display: flex;
+  align-items: center;
+
+  gap: 30px;
+}
+
+.bookmarks-history-remove {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 44px;
+  height: 44px;
+
+  padding: 0;
+
+  border: 1px solid var(--color-sand);
+  border-radius: 50%;
+
+  color: var(--color-muted);
+  background: transparent;
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.bookmarks-completed {
+  display: inline-flex;
+  align-items: center;
+
+  gap: 8px;
+
+  margin-top: 12px;
+
+  padding: 4px 15px 8px;
+
+  border: 1px solid rgba(49, 95, 72, 0.2);
+  border-radius: 100px;
+
+  background-color: rgba(49, 95, 72, 0.06);
+
+  color: #315f48;
+
+  font-size: 0.85rem;
+  line-height: 2.3;
+}
+
+@media (hover: hover) {
+  .reading-history-card:hover {
+    border-color: rgba(180, 154, 101, 0.55);
+
+    background-color: rgba(255, 255, 255, 0.4);
+  }
+
+  .reading-history-card:hover
+    .reading-history-cover img {
+    transform: translateY(-4px) rotate(0deg);
+  }
+
+  .bookmarks-history-remove:hover {
+    background-color: rgba(100, 31, 50, 0.08);
+
+    border-color: var(--color-maroon);
+
+    color: var(--color-maroon);
+  }
+}
+
+/* ========================================
+   CLEAR HISTORY
+======================================== */
+
+.bookmarks-clear-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 12px;
+
+  min-height: 50px;
+
+  padding: 6px 22px 12px;
+
+  background: transparent;
+
+  border: 1px solid rgba(100, 31, 50, 0.3);
+  border-radius: 100px;
+
+  color: var(--color-maroon);
+
+  font-family: var(--font-urdu);
+  font-size: 0.95rem;
+
+  line-height: 2.5;
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.35s ease,
+    color 0.35s ease;
+}
+
+.bookmarks-clear-btn:hover {
+  background-color: var(--color-maroon);
+  color: var(--color-ivory);
+}
+
+.bookmarks-confirmation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 30px;
+
+  margin-bottom: 30px;
+
+  padding: 28px 35px;
+
+  border: 1px solid rgba(100, 31, 50, 0.22);
+  border-radius: 20px;
+
+  background-color: rgba(100, 31, 50, 0.045);
+}
+
+.bookmarks-confirmation h3 {
+  margin: 0;
+
+  color: var(--color-maroon);
+
+  font-size: 1.3rem;
+  font-weight: 400;
+
+  line-height: 2.5;
+}
+
+.bookmarks-confirmation p {
+  margin: 8px 0 0;
+
+  color: var(--color-muted);
+
+  font-size: 0.95rem;
+  line-height: 2.5;
+}
+
+.bookmarks-confirm-actions {
+  display: flex;
+  align-items: center;
+
+  flex-wrap: wrap;
+
+  gap: 15px;
+}
+
+.bookmarks-confirm-actions button {
+  white-space: nowrap;
+}
+
+/* ========================================
+   EMPTY STATES
+======================================== */
+
+.bookmarks-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 400px;
+
+  padding: 65px 30px;
+
+  border: 1px dashed rgba(180, 154, 101, 0.45);
+  border-radius: 24px;
+
+  background-color: rgba(255, 255, 255, 0.16);
+
+  text-align: center;
+}
+
+.bookmarks-empty-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 105px;
+  height: 105px;
+
+  margin-bottom: 20px;
+
+  border: 1px solid rgba(180, 154, 101, 0.35);
+  border-radius: 50%;
+
+  background-color: rgba(180, 154, 101, 0.08);
+
+  color: var(--color-gold);
+}
+
+.bookmarks-empty h3 {
+  margin: 0;
+
+  color: var(--color-maroon);
+
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  font-weight: 400;
+
+  line-height: 2.4;
+}
+
+.bookmarks-empty p {
+  max-width: 480px;
+
+  margin: 10px 0 30px;
+
+  color: var(--color-muted);
+
+  font-size: 1rem;
+  line-height: 2.8;
+}
+
+/* ========================================
+   STATUS MESSAGE
+======================================== */
+
+.bookmarks-message {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 20px;
+
+  margin-top: 30px;
+
+  padding: 12px 24px;
+
+  border: 1px solid rgba(180, 154, 101, 0.35);
+  border-radius: 15px;
+
+  background-color: rgba(180, 154, 101, 0.08);
+
+  color: var(--color-maroon);
+
+  font-size: 1rem;
+  line-height: 2.5;
+}
+
+.bookmarks-message button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  width: 44px;
+  height: 44px;
+
+  border: none;
+  border-radius: 50%;
+
+  background-color: transparent;
+
+  color: var(--color-maroon);
+
+  cursor: pointer;
+}
+
+/* ========================================
+   LOADING STATE
+======================================== */
+
+.bookmarks-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: 20px;
+
+  min-height: 350px;
+
+  color: var(--color-maroon);
+
+  text-align: center;
+}
+
+.bookmarks-loading svg {
+  color: var(--color-gold);
+}
+
+.bookmarks-loading p {
+  font-size: 1rem;
+  line-height: 2.5;
+}
+
+/* ========================================
+   DASHBOARD FOOTER
+======================================== */
+
+.bookmarks-dashboard-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin-top: 75px;
+
+  padding-top: 40px;
+
+  border-top: 1px solid rgba(180, 154, 101, 0.3);
+}
+
+.bookmarks-storage-note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 12px;
+
+  max-width: 750px;
+
+  margin: 40px auto 0;
+
+  color: var(--color-muted);
+
+  text-align: center;
+}
+
+.bookmarks-storage-note svg {
+  flex-shrink: 0;
+
+  color: var(--color-gold);
+}
+
+.bookmarks-storage-note p {
+  margin: 0;
+
+  font-size: 0.85rem;
+  line-height: 2.7;
+}
+
+/* ========================================
+   CONTENT ANIMATIONS
+======================================== */
+
+@keyframes bookmarksFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .bookmarks-hero-content,
+  .continue-reading-grid,
+  .saved-books-grid,
+  .saved-poetry-grid,
+  .reading-history-list,
+  .bookmarks-empty,
+  .bookmarks-message,
+  .bookmarks-confirmation {
+    animation:
+      bookmarksFadeUp 0.65s var(--ease-premium) both;
+  }
+}
+
+/* ========================================
+   TABLET
+======================================== */
+
+@media (max-width: 1100px) {
+  .continue-reading-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .continue-reading-card {
+    grid-template-columns: 175px minmax(0, 1fr);
+
+    gap: 45px;
+  }
+
+  .saved-books-grid {
+    grid-template-columns:
+      repeat(3, minmax(0, 1fr));
+
+    gap: 28px;
+
+    row-gap: 55px;
+  }
+
+  .bookmarks-tabs {
+    gap: 12px;
+  }
+
+  .bookmarks-tab {
+    gap: 10px;
+
+    padding-inline: 20px;
+
+    font-size: 0.95rem;
+  }
+
+  .saved-poetry-card {
+    padding: 30px;
+  }
+}
+
+@media (max-width: 850px) {
+  .bookmarks-hero {
+    padding-top: 140px;
+    padding-bottom: 50px;
+  }
+
+  .bookmarks-tabs {
+    display: grid;
+
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+    gap: 14px;
+  }
+
+  .bookmarks-tab {
+    width: 100%;
+  }
+
+  .saved-poetry-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .reading-history-card {
+    grid-template-columns:
+      85px minmax(0, 1fr);
+
+    gap: 25px;
+  }
+
+  .reading-history-actions {
+    grid-column: 1 / -1;
+
+    justify-content: space-between;
+
+    padding-top: 18px;
+
+    border-top: 1px solid
+      rgba(180, 154, 101, 0.25);
+  }
+
+  .bookmarks-confirmation {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* ========================================
+   MOBILE
+======================================== */
+
+@media (max-width: 600px) {
+  .bookmarks-page {
+    padding-bottom: 80px;
+  }
+
+  .bookmarks-container {
+    width: 90%;
+  }
+
+  .bookmarks-watermark {
+    top: 125px;
+    left: -35px;
+
+    font-size: 15rem;
+
+    opacity: 0.025;
+  }
+
+  .bookmarks-background-rings {
+    width: 350px;
+    height: 350px;
+
+    top: -100px;
+    right: -180px;
+  }
+
+  .bookmarks-hero {
+    padding-top: 120px;
+    padding-bottom: 38px;
+  }
+
+  .bookmarks-eyebrow {
+    gap: 10px;
+
+    font-size: 0.9rem;
+  }
+
+  .bookmarks-eyebrow-line {
+    width: 35px;
+  }
+
+  .bookmarks-hero h1 {
+    margin: 12px 0;
+
+    font-size: clamp(2.7rem, 11vw, 3.8rem);
+
+    line-height: 2.2;
+  }
+
+  .bookmarks-description {
+    font-size: 0.95rem;
+
+    line-height: 2.8;
+  }
+
+  .bookmarks-hero-divider {
+    margin-top: 25px;
+  }
+
+  .bookmarks-hero-divider span {
+    width: 55px;
+  }
+
+  .bookmarks-tabs {
+    gap: 10px;
+
+    padding: 22px 0;
+  }
+
+  .bookmarks-tab {
+    min-height: 55px;
+
+    gap: 7px;
+
+    padding: 6px 8px 11px;
+
+    font-size: 0.83rem;
+  }
+
+  .bookmarks-tab svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .bookmarks-tab-count {
+    min-width: 22px;
+    height: 22px;
+
+    padding-inline: 5px;
+
+    font-size: 0.72rem;
+  }
+
+  .bookmarks-section-header {
+    align-items: flex-start;
+
+    flex-wrap: wrap;
+
+    gap: 15px;
+
+    margin-top: 35px;
+    margin-bottom: 25px;
+  }
+
+  .bookmarks-section-header > div {
+    gap: 15px;
+  }
+
+  .bookmarks-section-header h2 {
+    font-size: 1.7rem;
+  }
+
+  .bookmarks-section-count {
+    padding-inline-start: 15px;
+
+    font-size: 0.85rem;
+  }
+
+  /* Continue reading */
+
+  .continue-reading-grid {
+    gap: 24px;
+  }
+
+  .continue-reading-card {
+    grid-template-columns: 1fr;
+
+    gap: 25px;
+
+    padding: 30px 22px;
+
+    border-radius: 18px;
+
+    text-align: center;
+  }
+
+  .continue-reading-image {
+    max-width: 135px;
+  }
+
+  .continue-reading-info h3 {
+    font-size: 1.9rem;
+  }
+
+  .continue-reading-info .bookmarks-card-meta,
+  .continue-reading-chapter,
+  .continue-reading-info .bookmarks-date,
+  .bookmarks-card-actions {
+    justify-content: center;
+  }
+
+  .bookmarks-card-actions {
+    gap: 20px;
+  }
+
+  .bookmarks-progress {
+    margin-top: 22px;
+  }
+
+  .bookmarks-progress-header {
+    font-size: 0.8rem;
+  }
+
+  /* Saved books */
+
+  .saved-books-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+    column-gap: 15px;
+    row-gap: 38px;
+  }
+
+  .saved-book-cover {
+    aspect-ratio: 0.75;
+
+    padding: 25px 12px;
+
+    border-radius: 15px;
+  }
+
+  .saved-book-cover > a {
+    width: 82%;
+  }
+
+  .saved-book-cover .bookmarks-remove-btn {
+    top: 8px;
+    left: 8px;
+  }
+
+  .bookmarks-remove-btn {
+    width: 40px;
+    height: 40px;
+  }
+
+  .bookmarks-remove-btn svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  .saved-book-info {
+    padding-top: 15px;
+  }
+
+  .saved-book-info h3 {
+    font-size: 1.35rem;
+
+    line-height: 2.3;
+  }
+
+  .bookmarks-card-meta {
+    gap: 8px;
+
+    font-size: 0.8rem;
+  }
+
+  .bookmarks-card-author {
+    font-size: 0.9rem;
+  }
+
+  .bookmarks-text-link {
+    gap: 8px;
+
+    font-size: 0.9rem;
+  }
+
+  /* Poetry */
+
+  .saved-poetry-grid {
+    gap: 24px;
+  }
+
+  .saved-poetry-card {
+    padding: 22px 18px;
+
+    border-radius: 18px;
+  }
+
+  .saved-poetry-card h3 {
+    font-size: 2rem;
+  }
+
+  .saved-poetry-verses p {
+    font-size: 1.05rem;
+
+    line-height: 2.9;
+  }
+
+  .saved-poetry-footer {
+    gap: 12px;
+  }
+
+  .saved-poetry-source {
+    font-size: 0.85rem;
+  }
+
+  /* History */
+
+  .reading-history-card {
+    grid-template-columns:
+      70px minmax(0, 1fr);
+
+    gap: 20px;
+
+    padding: 20px 18px;
+
+    border-radius: 16px;
+  }
+
+  .reading-history-info h3 {
+    font-size: 1.35rem;
+  }
+
+  .bookmarks-date {
+    gap: 6px;
+
+    font-size: 0.75rem;
+  }
+
+  .reading-history-info .bookmarks-progress {
+    margin-top: 12px;
+  }
+
+  .reading-history-info
+    .bookmarks-progress-header {
+    font-size: 0.75rem;
+  }
+
+  .reading-history-actions {
+    gap: 15px;
+  }
+
+  /* Confirmation */
+
+  .bookmarks-clear-btn {
+    min-height: 46px;
+
+    padding: 5px 18px 10px;
+
+    font-size: 0.85rem;
+  }
+
+  .bookmarks-confirmation {
+    padding: 22px 18px;
+
+    gap: 20px;
+  }
+
+  .bookmarks-confirmation h3 {
+    font-size: 1.15rem;
+  }
+
+  .bookmarks-confirmation p {
+    font-size: 0.9rem;
+  }
+
+  .bookmarks-confirm-actions {
+    gap: 12px;
+  }
+
+  .bookmarks-primary-btn,
+  .bookmarks-secondary-btn {
+    min-height: 52px;
+
+    padding: 6px 20px 12px;
+
+    font-size: 0.9rem;
+  }
+
+  /* Empty state */
+
+  .bookmarks-empty {
+    min-height: 350px;
+
+    padding: 45px 18px;
+
+    border-radius: 18px;
+  }
+
+  .bookmarks-empty-icon {
+    width: 85px;
+    height: 85px;
+  }
+
+  .bookmarks-empty-icon svg {
+    width: 36px;
+    height: 36px;
+  }
+
+  .bookmarks-empty h3 {
+    font-size: 1.5rem;
+  }
+
+  .bookmarks-empty p {
+    font-size: 0.9rem;
+  }
+
+  .bookmarks-message {
+    padding: 10px 15px;
+
+    font-size: 0.9rem;
+  }
+
+  .bookmarks-dashboard-footer {
+    margin-top: 50px;
+
+    padding-top: 30px;
+  }
+
+  .bookmarks-storage-note {
+    flex-direction: column;
+
+    gap: 8px;
+
+    margin-top: 30px;
+  }
+
+  .bookmarks-storage-note p {
+    font-size: 0.8rem;
+  }
+}
+
+/* ========================================
+   SMALL MOBILE
+======================================== */
+
+@media (max-width: 360px) {
+  .bookmarks-tab {
+    gap: 6px;
+
+    font-size: 0.78rem;
+  }
+
+  .bookmarks-tab svg {
+    display: none;
+  }
+
+  .saved-book-info h3 {
+    font-size: 1.2rem;
+  }
+
+  .bookmarks-card-actions {
+    flex-direction: column;
+  }
+
+  .saved-poetry-verses p {
+    font-size: 0.95rem;
+  }
+
+  .bookmarks-confirm-actions {
+    flex-direction: column;
+
+    width: 100%;
+  }
+
+  .bookmarks-confirm-actions button {
+    width: 100%;
+  }
+}
+
+/* ========================================
+   KEYBOARD ACCESSIBILITY
+======================================== */
+
+.bookmarks-page button:focus-visible,
+.bookmarks-page a:focus-visible {
+  outline: 2px solid var(--color-maroon);
+  outline-offset: 5px;
+}
+
+/* ========================================
+   REDUCED MOTION
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .bookmarks-page *,
+  .bookmarks-page *::before,
+  .bookmarks-page *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .bookmarks-page button:hover,
+  .bookmarks-page article:hover,
+  .bookmarks-page article:hover img,
+  .bookmarks-page a:hover svg {
+    transform: none;
+  }
+}

@@ -1,0 +1,74 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="600"
+  height="100"
+  viewBox="0 0 600 100"
+  aria-hidden="true"
+>
+  <defs>
+    <linearGradient id="gold">
+      <stop offset="0%" stop-color="#B49A65" stop-opacity="0"/>
+      <stop offset="30%" stop-color="#B49A65"/>
+      <stop offset="50%" stop-color="#C9AA6E"/>
+      <stop offset="70%" stop-color="#B49A65"/>
+      <stop offset="100%" stop-color="#B49A65" stop-opacity="0"/>
+    </linearGradient>
+
+    <g
+      id="leaf"
+      fill="none"
+      stroke="#B49A65"
+      stroke-width="1.5"
+      stroke-linecap="round"
+    >
+      <path d="M0 0 C-15 -22 -40 -25 -55 -20
+               C-38 -4 -15 -5 0 0"/>
+
+      <path d="M0 0 Q-28 -15 -55 -20"/>
+
+      <path d="M-15 -5 Q-25 -30 -45 -35
+               Q-42 -15 -15 -5"/>
+    </g>
+  </defs>
+
+  <!-- Horizontal golden lines -->
+  <path
+    d="M0 50 H225 M375 50 H600"
+    stroke="url(#gold)"
+    stroke-width="1.5"
+    fill="none"
+    vector-effect="non-scaling-stroke"
+  />
+
+  <!-- Left floral ornament -->
+  <use href="#leaf" transform="translate(282 50)"/>
+  <use href="#leaf" transform="translate(282 50) scale(1 -1)"/>
+
+  <!-- Right floral ornament -->
+  <use href="#leaf" transform="translate(318 50) scale(-1 1)"/>
+  <use href="#leaf" transform="translate(318 50) scale(-1 -1)"/>
+
+  <!-- Central diamond -->
+  <path
+    d="M300 18 L318 50 L300 82 L282 50 Z"
+    fill="none"
+    stroke="#B49A65"
+    stroke-width="1.5"
+  />
+
+  <path
+    d="M300 31 L310 50 L300 69 L290 50 Z"
+    fill="#B49A65"
+  />
+
+  <circle cx="300" cy="50" r="3" fill="#641F32"/>
+
+  <!-- Decorative dots -->
+  <g fill="#B49A65">
+    <circle cx="215" cy="50" r="3"/>
+    <circle cx="202" cy="50" r="1.8"/>
+    <circle cx="385" cy="50" r="3"/>
+    <circle cx="398" cy="50" r="1.8"/>
+  </g>
+
+</svg>

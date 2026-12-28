@@ -1,0 +1,301 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 600 900"
+  width="600"
+  height="900"
+  role="img"
+  aria-labelledby="title"
+>
+  <title id="title">یادوں کا سفر</title>
+
+  <defs>
+
+    <!-- Vintage Paper -->
+    <linearGradient id="paperBg" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#EAD9B8"/>
+      <stop offset="50%" stop-color="#D6BC91"/>
+      <stop offset="100%" stop-color="#AE8659"/>
+    </linearGradient>
+
+    <!-- Sunset -->
+    <linearGradient id="sunset" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#EAD8B2"/>
+      <stop offset="100%" stop-color="#B77C47"/>
+    </linearGradient>
+
+    <!-- Book Binding -->
+    <linearGradient id="spine">
+      <stop offset="0%" stop-color="#281609" stop-opacity="0"/>
+      <stop offset="75%" stop-color="#281609" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#F6E5BE" stop-opacity="0.3"/>
+    </linearGradient>
+
+    <!-- Paper Grain -->
+    <filter id="grain">
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.65"
+        numOctaves="4"
+        stitchTiles="stitch"
+      />
+    </filter>
+
+    <!-- Landscape Frame -->
+    <clipPath id="landscape">
+      <path
+        d="M72 700
+           V472
+           A218 218 0 0 1 508 472
+           V700 Z"
+      />
+    </clipPath>
+
+    <!-- Pine Tree -->
+    <g id="tree" fill="#493322">
+      <path d="M0 0 L-12 30 H12 Z"/>
+      <path d="M0 15 L-17 48 H17 Z"/>
+      <path d="M0 30 L-22 65 H22 Z"/>
+      <rect x="-3" y="60" width="6" height="15"/>
+    </g>
+
+  </defs>
+
+  <!-- Background -->
+  <rect width="600" height="900" fill="url(#paperBg)"/>
+
+  <!-- Texture -->
+  <rect
+    width="600"
+    height="900"
+    filter="url(#grain)"
+    opacity="0.18"
+  />
+
+  <!-- Spine -->
+  <rect
+    x="555"
+    width="45"
+    height="900"
+    fill="url(#spine)"
+  />
+
+  <!-- Borders -->
+  <rect
+    x="25" y="25"
+    width="530" height="850"
+    fill="none"
+    stroke="#543A26"
+    stroke-width="3"
+  />
+
+  <rect
+    x="35" y="35"
+    width="510" height="830"
+    fill="none"
+    stroke="#795536"
+    stroke-width="1"
+  />
+
+  <!-- Top Ornament -->
+  <g stroke="#795536" fill="none">
+    <path d="M165 87 H265 M315 87 H415"/>
+    <circle cx="290" cy="87" r="12"/>
+    <circle cx="290" cy="87" r="5" fill="#795536"/>
+  </g>
+
+  <!-- Category -->
+  <text
+    x="290"
+    y="143"
+    text-anchor="middle"
+    direction="rtl"
+    font-family="Noto Nastaliq Urdu, serif"
+    font-size="26"
+    fill="#624129"
+  >
+    نثری مجموعہ
+  </text>
+
+  <!-- Book Title -->
+  <text
+    x="290"
+    y="225"
+    text-anchor="middle"
+    direction="rtl"
+    font-family="Noto Nastaliq Urdu, serif"
+    font-size="68"
+    fill="#402819"
+  >
+    یادوں کا سفر
+  </text>
+
+  <!-- Landscape Illustration -->
+  <g clip-path="url(#landscape)">
+
+    <!-- Sky -->
+    <rect
+      x="65" y="250"
+      width="450" height="460"
+      fill="url(#sunset)"
+    />
+
+    <!-- Sun -->
+    <circle
+      cx="290"
+      cy="395"
+      r="76"
+      fill="#F7E8BC"
+      opacity="0.9"
+    />
+
+    <!-- Distant Mountains -->
+    <path
+      d="M60 495
+         L135 415
+         L205 470
+         L305 375
+         L373 438
+         L428 390
+         L520 475
+         V710 H60 Z"
+      fill="#AD835D"
+    />
+
+    <!-- Mountain Details -->
+    <path
+      d="M255 422
+         L305 375
+         L346 413
+         L318 402
+         L305 412
+         L293 397 Z"
+      fill="#E2C8A1"
+    />
+
+    <!-- Middle Mountains -->
+    <path
+      d="M60 550
+         Q135 430 235 510
+         Q310 465 365 495
+         Q440 430 520 520
+         V710 H60 Z"
+      fill="#876043"
+    />
+
+    <!-- Foreground Hills -->
+    <path
+      d="M60 600
+         Q140 495 280 570
+         Q390 510 520 570
+         V710 H60 Z"
+      fill="#61432D"
+    />
+
+    <!-- Birds -->
+    <g
+      fill="none"
+      stroke="#50351F"
+      stroke-width="3"
+      stroke-linecap="round"
+    >
+      <path d="M177 363 Q190 353 203 365 Q215 353 228 363"/>
+      <path d="M230 327 Q240 319 250 329 Q260 319 270 327"/>
+      <path d="M347 350 Q357 342 367 352 Q377 342 387 350"/>
+    </g>
+
+    <!-- Trees -->
+    <use href="#tree" transform="translate(100 475) scale(1.5)"/>
+    <use href="#tree" transform="translate(145 500) scale(1.1)"/>
+    <use href="#tree" transform="translate(184 530) scale(0.8)"/>
+    <use href="#tree" transform="translate(463 460) scale(1.8)"/>
+    <use href="#tree" transform="translate(420 505) scale(1.2)"/>
+    <use href="#tree" transform="translate(385 530) scale(0.8)"/>
+
+    <!-- Railway Ground -->
+    <path
+      d="M273 555 L307 555
+         L465 710 H115 Z"
+      fill="#9C7650"
+    />
+
+    <!-- Railway Sleepers -->
+    <g stroke="#4A3220" stroke-linecap="round">
+      <path d="M262 570 H318" stroke-width="3"/>
+      <path d="M250 582 H330" stroke-width="4"/>
+      <path d="M235 597 H345" stroke-width="5"/>
+      <path d="M218 615 H362" stroke-width="6"/>
+      <path d="M198 636 H382" stroke-width="7"/>
+      <path d="M173 662 H407" stroke-width="9"/>
+      <path d="M140 694 H440" stroke-width="12"/>
+    </g>
+
+    <!-- Railway Tracks -->
+    <path
+      d="M280 555 L172 710"
+      stroke="#38251A"
+      stroke-width="6"
+    />
+
+    <path
+      d="M300 555 L408 710"
+      stroke="#38251A"
+      stroke-width="6"
+    />
+
+    <!-- Track Highlights -->
+    <path
+      d="M283 555 L179 710
+         M297 555 L401 710"
+      stroke="#D7BB8C"
+      stroke-width="2"
+    />
+
+    <!-- Vintage Grain -->
+    <rect
+      x="60" y="250"
+      width="460" height="460"
+      filter="url(#grain)"
+      opacity="0.18"
+    />
+
+  </g>
+
+  <!-- Arch Outline -->
+  <path
+    d="M72 700
+       V472
+       A218 218 0 0 1 508 472
+       V700 Z"
+    fill="none"
+    stroke="#543921"
+    stroke-width="3"
+  />
+
+  <!-- Bottom Decoration -->
+  <path
+    d="M125 749 H260
+       M320 749 H455"
+    stroke="#765131"
+    stroke-width="1.5"
+  />
+
+  <path
+    d="M290 737 L302 749
+       L290 761 L278 749 Z"
+    fill="#765131"
+  />
+
+  <!-- Author -->
+  <text
+    x="290"
+    y="820"
+    text-anchor="middle"
+    direction="rtl"
+    font-family="Noto Nastaliq Urdu, serif"
+    font-size="34"
+    fill="#402819"
+  >
+    مہر آرا سحر
+  </text>
+
+</svg>

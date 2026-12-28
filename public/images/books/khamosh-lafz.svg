@@ -1,0 +1,206 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 600 900"
+     width="600"
+     height="900"
+     role="img"
+     aria-labelledby="title">
+
+  <title id="title">خاموش لفظ</title>
+
+  <defs>
+
+    <linearGradient id="burgundy"
+                    x1="0" y1="0"
+                    x2="1" y2="1">
+      <stop offset="0%" stop-color="#300C18"/>
+      <stop offset="45%" stop-color="#641F32"/>
+      <stop offset="100%" stop-color="#280A14"/>
+    </linearGradient>
+
+    <linearGradient id="gold">
+      <stop offset="0%" stop-color="#A67C38"/>
+      <stop offset="50%" stop-color="#F4D99A"/>
+      <stop offset="100%" stop-color="#B8914E"/>
+    </linearGradient>
+
+    <linearGradient id="spine">
+      <stop offset="0%" stop-color="#000000"
+            stop-opacity="0"/>
+      <stop offset="65%" stop-color="#000000"
+            stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#FFFFFF"
+            stop-opacity="0.08"/>
+    </linearGradient>
+
+    <filter id="paper">
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.7"
+        numOctaves="3"
+        stitchTiles="stitch"/>
+    </filter>
+
+    <g id="corner"
+       fill="none"
+       stroke="#D4B16F"
+       stroke-width="2">
+      <path d="M0 85 Q0 0 85 0"/>
+      <path d="M0 60 Q15 15 60 0"/>
+      <path d="M12 12 Q48 12 12 48
+               Q12 12 48 12"/>
+      <path d="M10 72 Q58 58 72 10"/>
+      <circle cx="29" cy="29" r="4"
+              fill="#D4B16F"/>
+    </g>
+
+  </defs>
+
+  <!-- Hardcover background -->
+
+  <rect width="600" height="900"
+        fill="url(#burgundy)"/>
+
+  <!-- Paper texture -->
+
+  <rect width="600" height="900"
+        filter="url(#paper)"
+        opacity="0.10"/>
+
+  <!-- Right-side binding -->
+
+  <rect x="555" y="0"
+        width="45" height="900"
+        fill="url(#spine)"/>
+
+  <!-- Double golden border -->
+
+  <rect x="26" y="26"
+        width="530" height="848"
+        fill="none"
+        stroke="url(#gold)"
+        stroke-width="3"/>
+
+  <rect x="36" y="36"
+        width="510" height="828"
+        fill="none"
+        stroke="#B49A65"
+        stroke-width="1"/>
+
+  <!-- Decorative corners -->
+
+  <use href="#corner"
+       transform="translate(45 45)"/>
+
+  <use href="#corner"
+       transform="translate(537 45) scale(-1 1)"/>
+
+  <use href="#corner"
+       transform="translate(45 855) scale(1 -1)"/>
+
+  <use href="#corner"
+       transform="translate(537 855) scale(-1 -1)"/>
+
+  <!-- Top ornament -->
+
+  <g stroke="#D4B16F" fill="none">
+
+    <path d="M170 145 H265
+             M317 145 H412"/>
+
+    <path d="M291 127 L307 145
+             L291 163 L275 145 Z"
+          fill="#D4B16F"/>
+
+    <circle cx="291" cy="145" r="5"
+            fill="#641F32"/>
+
+  </g>
+
+  <!-- Book category -->
+
+  <text x="291" y="220"
+        text-anchor="middle"
+        direction="rtl"
+        font-family="Noto Nastaliq Urdu, serif"
+        font-size="28"
+        fill="#D4B16F">
+    مجموعۂ غزل
+  </text>
+
+  <!-- Book title -->
+
+  <text x="291" y="355"
+        text-anchor="middle"
+        direction="rtl"
+        font-family="Noto Nastaliq Urdu, serif"
+        font-size="78"
+        fill="url(#gold)">
+    خاموش لفظ
+  </text>
+
+  <!-- Crescent moon -->
+
+  <path d="M343 455
+           A53 53 0 1 1 278 398
+           A44 44 0 0 0 343 455Z"
+        fill="#D4B16F"
+        opacity="0.9"/>
+
+  <!-- Stars -->
+
+  <g fill="#E7CA8B">
+    <circle cx="183" cy="440" r="3"/>
+    <circle cx="217" cy="486" r="2"/>
+    <circle cx="388" cy="425" r="3"/>
+    <circle cx="423" cy="490" r="2"/>
+    <circle cx="148" cy="512" r="2"/>
+
+    <path d="M393 467 L397 478
+             L408 482 L397 486
+             L393 497 L389 486
+             L378 482 L389 478Z"/>
+  </g>
+
+  <!-- Mountain illustration -->
+
+  <g fill="none"
+     stroke="#C8A365"
+     stroke-width="1.5"
+     opacity="0.75">
+
+    <path d="M75 643
+             Q125 560 185 595
+             L252 530
+             L320 603
+             L392 545
+             L510 645"/>
+
+    <path d="M75 675
+             Q175 563 275 632
+             Q380 562 510 675"/>
+
+    <path d="M85 692
+             Q193 619 291 665
+             Q410 616 500 690"/>
+
+    <path d="M120 710
+             Q290 669 465 710"/>
+
+    <path d="M180 725 H402"/>
+    <path d="M216 739 H366"/>
+    <path d="M248 751 H334"/>
+
+  </g>
+
+  <!-- Author name -->
+
+  <text x="291" y="812"
+        text-anchor="middle"
+        direction="rtl"
+        font-family="Noto Nastaliq Urdu, serif"
+        font-size="32"
+        fill="#E7CA8B">
+    مہر آرا سحر
+  </text>
+
+</svg>

@@ -1,0 +1,2650 @@
+/* ========================================
+   WARAQ — AUTHOR BIOGRAPHY
+======================================== */
+
+.biography-page {
+  position: relative;
+
+  min-height: 100vh;
+
+  background-color: var(--color-ivory);
+  background-image: url("/images/textures/paper.svg");
+
+  color: var(--color-ink);
+
+  overflow: clip;
+}
+
+.biography-container {
+  position: relative;
+
+  width: min(90%, 1280px);
+
+  margin-inline: auto;
+
+  z-index: 1;
+}
+
+.biography-page h1,
+.biography-page h2,
+.biography-page h3 {
+  font-family: var(--font-urdu);
+  font-weight: 400;
+}
+
+.biography-page a {
+  text-decoration: none;
+}
+
+.biography-page svg {
+  flex-shrink: 0;
+}
+
+/* ========================================
+   HERO BACKGROUND
+======================================== */
+
+.biography-hero {
+  position: relative;
+
+  padding-top: clamp(155px, 13vw, 210px);
+
+  overflow: clip;
+}
+
+.biography-watermark {
+  position: absolute;
+
+  top: 100px;
+  right: -40px;
+
+  font-family: var(--font-urdu);
+  font-size: clamp(18rem, 30vw, 40rem);
+
+  line-height: 1.8;
+
+  color: var(--color-maroon);
+
+  opacity: 0.035;
+
+  pointer-events: none;
+  user-select: none;
+}
+
+.biography-background-rings {
+  position: absolute;
+
+  top: -180px;
+  left: -300px;
+
+  width: 700px;
+  height: 700px;
+
+  pointer-events: none;
+}
+
+.biography-background-rings span {
+  position: absolute;
+
+  inset: 0;
+
+  border: 1px solid rgba(180, 154, 101, 0.15);
+  border-radius: 50%;
+}
+
+.biography-background-rings span:nth-child(2) {
+  inset: 28px;
+}
+
+.biography-background-rings span:nth-child(3) {
+  inset: 56px;
+}
+
+/* ========================================
+   HERO GRID
+======================================== */
+
+.biography-hero-grid {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1.1fr)
+    minmax(0, 1fr);
+
+  align-items: center;
+
+  gap: clamp(60px, 8vw, 130px);
+
+  padding-bottom: 110px;
+}
+
+.biography-hero-content {
+  position: relative;
+
+  min-width: 0;
+
+  z-index: 2;
+}
+
+/* Eyebrow */
+
+.biography-eyebrow {
+  display: flex;
+  align-items: center;
+
+  gap: 15px;
+
+  color: var(--color-maroon);
+
+  font-size: 1rem;
+
+  line-height: 2.5;
+}
+
+.biography-eyebrow svg {
+  color: var(--color-gold);
+}
+
+.biography-eyebrow-line {
+  display: block;
+
+  width: 60px;
+  height: 1px;
+
+  background-color: var(--color-gold);
+}
+
+/* Author name */
+
+.biography-hero-content h1 {
+  margin: 12px 0;
+
+  font-size: clamp(3.5rem, 6.5vw, 6.8rem);
+
+  line-height: 2;
+
+  color: var(--color-maroon);
+}
+
+.biography-profession {
+  margin: 0;
+
+  color: var(--color-muted);
+
+  font-size: clamp(1.2rem, 2vw, 1.7rem);
+
+  line-height: 2.5;
+}
+
+/* Personal information */
+
+.biography-personal-info {
+  display: flex;
+  align-items: center;
+
+  flex-wrap: wrap;
+
+  gap: 22px;
+
+  margin: 24px 0 30px;
+
+  padding: 18px 0;
+
+  border-top: 1px solid rgba(180, 154, 101, 0.27);
+  border-bottom: 1px solid rgba(180, 154, 101, 0.27);
+}
+
+.biography-personal-item {
+  display: inline-flex;
+  align-items: center;
+
+  gap: 12px;
+
+  color: var(--color-muted);
+
+  font-size: 0.98rem;
+
+  line-height: 2.5;
+}
+
+.biography-personal-item svg {
+  color: var(--color-gold);
+}
+
+.biography-info-separator {
+  width: 1px;
+  height: 28px;
+
+  background-color: var(--color-sand);
+}
+
+/* Introduction */
+
+.biography-introduction,
+.biography-short-description {
+  margin: 0;
+
+  font-size: clamp(1rem, 1.2vw, 1.15rem);
+
+  line-height: 2.8;
+}
+
+.biography-introduction {
+  color: var(--color-ink);
+}
+
+.biography-short-description {
+  margin-top: 18px;
+
+  color: var(--color-muted);
+}
+
+/* ========================================
+   AUTHOR STATISTICS
+======================================== */
+
+.biography-statistics {
+  display: grid;
+
+  grid-template-columns: repeat(3, 1fr);
+
+  margin-top: 35px;
+
+  padding: 22px 0;
+
+  border-top: 1px solid rgba(180, 154, 101, 0.3);
+  border-bottom: 1px solid rgba(180, 154, 101, 0.3);
+}
+
+.biography-stat {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 10px;
+
+  padding: 5px 12px;
+
+  min-width: 0;
+
+  text-align: center;
+}
+
+.biography-stat:not(:last-child)::after {
+  content: "";
+
+  position: absolute;
+
+  left: 0;
+  top: 10%;
+
+  width: 1px;
+  height: 80%;
+
+  background-color: rgba(180, 154, 101, 0.32);
+}
+
+.biography-stat-value {
+  color: var(--color-maroon);
+
+  font-size: clamp(2.5rem, 4vw, 3.8rem);
+
+  line-height: 1.8;
+}
+
+.biography-stat-label {
+  color: var(--color-muted);
+
+  font-size: 0.9rem;
+
+  line-height: 2.5;
+}
+
+/* ========================================
+   COMMON BUTTONS
+======================================== */
+
+.biography-hero-actions,
+.biography-legacy-actions {
+  display: flex;
+  align-items: center;
+
+  flex-wrap: wrap;
+
+  gap: 20px;
+
+  margin-top: 36px;
+}
+
+.biography-primary-btn,
+.biography-secondary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 14px;
+
+  min-height: 62px;
+
+  padding: 8px 30px 15px;
+
+  border: 1px solid var(--color-maroon);
+  border-radius: 100px;
+
+  font-family: var(--font-urdu);
+  font-size: 1rem;
+
+  line-height: 2.5;
+
+  text-align: center;
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.35s ease,
+    color 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.45s ease,
+    transform 0.5s var(--ease-premium);
+}
+
+.biography-primary-btn {
+  background-color: var(--color-maroon);
+
+  color: var(--color-ivory);
+}
+
+.biography-secondary-btn {
+  background-color: transparent;
+
+  border-color: rgba(100, 31, 50, 0.35);
+
+  color: var(--color-maroon);
+}
+
+.biography-primary-btn svg,
+.biography-secondary-btn svg {
+  transition: transform 0.45s var(--ease-premium);
+}
+
+@media (hover: hover) {
+  .biography-primary-btn:hover,
+  .biography-secondary-btn:hover {
+    background-color: #4e1726;
+
+    border-color: #4e1726;
+
+    color: var(--color-ivory);
+
+    transform: translateY(-4px);
+
+    box-shadow:
+      0 12px 30px rgba(100, 31, 50, 0.16);
+  }
+
+  .biography-primary-btn:hover svg:last-child,
+  .biography-secondary-btn:hover svg:last-child {
+    transform: translate(-3px, -3px);
+  }
+
+  .biography-hero-actions
+    .biography-primary-btn:hover svg {
+    transform: translateY(4px);
+  }
+}
+
+/* ========================================
+   AUTHOR PORTRAIT
+======================================== */
+
+.biography-portrait-area {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 0;
+
+  padding: 35px 35px 60px;
+}
+
+.biography-portrait-wrapper {
+  position: relative;
+
+  width: 100%;
+  max-width: 480px;
+
+  isolation: isolate;
+}
+
+/* Golden frames */
+
+.biography-portrait-frame,
+.biography-portrait-frame-secondary {
+  position: absolute;
+
+  pointer-events: none;
+
+  z-index: -1;
+}
+
+.biography-portrait-frame {
+  inset: -24px 24px 24px -24px;
+
+  border: 1px solid var(--color-gold);
+}
+
+.biography-portrait-frame-secondary {
+  inset: -15px 15px 15px -15px;
+
+  border: 1px solid rgba(180, 154, 101, 0.38);
+}
+
+/* Portrait image */
+
+.biography-portrait-image {
+  position: relative;
+
+  width: 100%;
+
+  aspect-ratio: 4 / 5;
+
+  overflow: hidden;
+
+  background-color: var(--color-sand);
+
+  box-shadow:
+    0 18px 45px rgba(28, 25, 23, 0.16),
+    0 35px 75px rgba(28, 25, 23, 0.09);
+}
+
+.biography-portrait-image img {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center;
+
+  transition: transform 1.3s var(--ease-premium);
+}
+
+@media (hover: hover) {
+  .biography-portrait-wrapper:hover
+    .biography-portrait-image img {
+    transform: scale(1.045);
+  }
+}
+
+/* Decorative star */
+
+.biography-portrait-sparkle {
+  position: absolute;
+
+  top: -48px;
+  left: -48px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 48px;
+  height: 48px;
+
+  background-color: var(--color-ivory);
+
+  color: var(--color-gold);
+
+  z-index: 2;
+}
+
+/* Signature card */
+
+.biography-signature-card {
+  position: absolute;
+
+  right: -30px;
+  bottom: -35px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 22px;
+
+  min-width: 245px;
+
+  padding: 22px 30px 28px;
+
+  background-color: var(--color-maroon);
+
+  color: var(--color-ivory);
+
+  box-shadow:
+    0 12px 35px rgba(28, 25, 23, 0.2);
+
+  z-index: 3;
+}
+
+.biography-signature-card::after {
+  content: "";
+
+  position: absolute;
+
+  inset: 7px;
+
+  border: 1px solid rgba(216, 194, 148, 0.48);
+
+  pointer-events: none;
+}
+
+.biography-signature-card > svg {
+  color: var(--color-gold-light);
+}
+
+.biography-signature-card > div {
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+
+  gap: 5px;
+}
+
+.biography-signature-name {
+  font-size: 1.65rem;
+
+  line-height: 2.2;
+}
+
+.biography-signature-title {
+  color: var(--color-gold-light);
+
+  font-size: 0.85rem;
+
+  line-height: 2.3;
+}
+
+/* Vertical years */
+
+.biography-portrait-years {
+  position: absolute;
+
+  left: -48px;
+  bottom: 30px;
+
+  display: flex;
+  align-items: center;
+
+  gap: 15px;
+
+  writing-mode: vertical-rl;
+
+  color: var(--color-muted);
+
+  font-size: 0.9rem;
+
+  line-height: 1.5;
+}
+
+.biography-portrait-year-line {
+  width: 1px;
+  height: 50px;
+
+  background-color: var(--color-gold);
+}
+
+/* ========================================
+   COMMON SECTION HEADERS
+======================================== */
+
+.biography-section-header {
+  max-width: 750px;
+
+  margin: 0 auto 65px;
+
+  text-align: center;
+}
+
+.biography-section-header .biography-eyebrow {
+  justify-content: center;
+}
+
+.biography-section-header h2,
+.biography-story-heading h2,
+.biography-legacy-content h2 {
+  margin: 12px 0 20px;
+
+  color: var(--color-maroon);
+
+  font-size: clamp(2.8rem, 5vw, 5rem);
+
+  line-height: 2.1;
+}
+
+.biography-section-description {
+  max-width: 620px;
+
+  margin-inline: auto;
+
+  color: var(--color-muted);
+
+  font-size: 1.1rem;
+
+  line-height: 2.8;
+}
+
+/* Decorative divider */
+
+.biography-section-divider,
+.biography-story-ornament,
+.biography-quote-divider,
+.biography-timeline-end,
+.biography-legacy-ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 20px;
+
+  color: var(--color-gold);
+}
+
+.biography-section-divider {
+  margin-top: 35px;
+}
+
+.biography-section-divider span,
+.biography-story-ornament span,
+.biography-quote-divider span,
+.biography-timeline-end span,
+.biography-legacy-ornament span {
+  display: block;
+
+  width: 85px;
+  height: 1px;
+
+  background-color: rgba(180, 154, 101, 0.48);
+}
+
+.biography-hero > .biography-container >
+  .biography-section-divider {
+  margin-top: 0;
+}
+
+.biography-hero > .biography-container >
+  .biography-section-divider span {
+  flex: 1;
+}
+
+/* ========================================
+   DETAILED BIOGRAPHY
+======================================== */
+
+.biography-story-section {
+  position: relative;
+
+  padding: 120px 0;
+
+  scroll-margin-top: 95px;
+}
+
+.biography-story-grid {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 0.85fr)
+    minmax(0, 1.3fr);
+
+  align-items: start;
+
+  gap: clamp(60px, 9vw, 140px);
+}
+
+.biography-story-heading {
+  position: sticky;
+
+  top: 150px;
+}
+
+.biography-story-heading h2 {
+  max-width: 440px;
+
+  font-size: clamp(2.6rem, 4.5vw, 4.4rem);
+
+  line-height: 2.2;
+}
+
+.biography-story-ornament {
+  justify-content: flex-start;
+
+  margin-top: 35px;
+}
+
+.biography-story-ornament span {
+  width: 65px;
+}
+
+.biography-story-content {
+  min-width: 0;
+}
+
+.biography-story-item {
+  padding-bottom: 40px;
+
+  margin-bottom: 40px;
+
+  border-bottom: 1px solid
+    rgba(180, 154, 101, 0.3);
+}
+
+.biography-story-item:last-child {
+  margin-bottom: 0;
+
+  padding-bottom: 0;
+
+  border-bottom: none;
+}
+
+.biography-story-item-header {
+  display: flex;
+  align-items: center;
+
+  gap: 20px;
+
+  margin-bottom: 20px;
+}
+
+.biography-story-number {
+  color: var(--color-gold);
+
+  font-size: 1.25rem;
+
+  line-height: 2.5;
+}
+
+.biography-story-line {
+  display: block;
+
+  width: 48px;
+  height: 1px;
+
+  background-color: var(--color-gold);
+}
+
+.biography-story-item h3 {
+  margin: 0;
+
+  color: var(--color-maroon);
+
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+
+  line-height: 2.5;
+}
+
+.biography-story-item p {
+  margin: 0;
+
+  color: var(--color-ink);
+
+  font-size: clamp(1rem, 1.35vw, 1.2rem);
+
+  line-height: 3;
+}
+
+/* ========================================
+   FEATURED QUOTATION
+======================================== */
+
+.biography-quote-section {
+  position: relative;
+
+  padding: 105px 0;
+
+  background-color: var(--color-maroon);
+
+  background-image:
+    linear-gradient(
+      135deg,
+      rgba(39, 8, 17, 0.28),
+      rgba(100, 31, 50, 0.03)
+    ),
+    url("/images/textures/paper.svg");
+
+  color: var(--color-ivory);
+
+  overflow: hidden;
+}
+
+.biography-quote-watermark {
+  position: absolute;
+
+  top: 50%;
+  right: -25px;
+
+  transform: translateY(-55%);
+
+  font-size: clamp(15rem, 28vw, 35rem);
+
+  line-height: 1.8;
+
+  color: var(--color-gold-light);
+
+  opacity: 0.045;
+
+  pointer-events: none;
+  user-select: none;
+}
+
+.biography-quote-rings {
+  position: absolute;
+
+  bottom: -300px;
+  left: -200px;
+
+  width: 700px;
+  height: 700px;
+
+  pointer-events: none;
+}
+
+.biography-quote-rings span {
+  position: absolute;
+
+  inset: 0;
+
+  border: 1px solid rgba(216, 194, 148, 0.17);
+  border-radius: 50%;
+}
+
+.biography-quote-rings span:nth-child(2) {
+  inset: 30px;
+}
+
+.biography-quote-rings span:nth-child(3) {
+  inset: 60px;
+}
+
+.biography-quote-content {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+
+  max-width: 950px;
+
+  margin: 0 auto;
+
+  text-align: center;
+}
+
+.biography-quote-icon {
+  margin-bottom: 25px;
+
+  color: var(--color-gold-light);
+
+  opacity: 0.75;
+}
+
+.biography-quote-content blockquote {
+  margin: 0;
+
+  color: var(--color-ivory);
+
+  font-family: var(--font-urdu);
+  font-size: clamp(1.8rem, 3.5vw, 3.2rem);
+
+  line-height: 2.6;
+}
+
+.biography-quote-divider {
+  margin-top: 35px;
+
+  color: var(--color-gold-light);
+}
+
+.biography-quote-divider span {
+  background-color: rgba(216, 194, 148, 0.45);
+}
+
+.biography-quote-content figcaption {
+  margin-top: 25px;
+
+  color: var(--color-gold-light);
+
+  font-size: 1.3rem;
+
+  line-height: 2.5;
+}
+
+/* ========================================
+   LITERARY TIMELINE
+======================================== */
+
+.biography-timeline-section {
+  position: relative;
+
+  padding: 120px 0;
+}
+
+.biography-timeline {
+  position: relative;
+
+  max-width: 950px;
+
+  margin-inline: auto;
+
+  --timeline-year-width: 120px;
+  --timeline-marker-width: 54px;
+  --timeline-gap: 32px;
+}
+
+/* Golden vertical line */
+
+.biography-timeline-track {
+  position: absolute;
+
+  top: 27px;
+  bottom: 27px;
+
+  right: calc(
+    var(--timeline-year-width) +
+    var(--timeline-gap) +
+    var(--timeline-marker-width) / 2 -
+    1px
+  );
+
+  width: 2px;
+
+  background-color: rgba(180, 154, 101, 0.23);
+
+  pointer-events: none;
+}
+
+.biography-timeline-progress {
+  width: 100%;
+  height: 100%;
+
+  background: linear-gradient(
+    to bottom,
+    var(--color-gold),
+    var(--color-maroon)
+  );
+
+  transform-origin: top center;
+}
+
+.biography-timeline-list {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 30px;
+
+  margin: 0;
+  padding: 0;
+
+  list-style: none;
+}
+
+.biography-timeline-item {
+  display: grid;
+
+  grid-template-columns:
+    var(--timeline-year-width)
+    var(--timeline-marker-width)
+    minmax(0, 1fr);
+
+  align-items: start;
+
+  gap: var(--timeline-gap);
+
+  min-width: 0;
+}
+
+/* Year */
+
+.biography-timeline-year {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+
+  min-height: 54px;
+
+  color: var(--color-maroon);
+
+  font-size: 1.65rem;
+
+  line-height: 2;
+}
+
+/* Marker */
+
+.biography-timeline-marker {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: var(--timeline-marker-width);
+  height: var(--timeline-marker-width);
+
+  border: 1px solid rgba(180, 154, 101, 0.5);
+  border-radius: 50%;
+
+  background-color: var(--color-ivory);
+
+  color: var(--color-maroon);
+
+  z-index: 2;
+}
+
+.biography-marker-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 38px;
+  height: 38px;
+
+  border-radius: 50%;
+
+  background-color: rgba(180, 154, 101, 0.12);
+
+  transition:
+    background-color 0.35s ease,
+    color 0.35s ease;
+}
+
+.biography-timeline-item.is-first
+  .biography-marker-inner,
+.biography-timeline-item.is-last
+  .biography-marker-inner {
+  background-color: var(--color-maroon);
+
+  color: var(--color-gold-light);
+}
+
+/* Timeline cards */
+
+.biography-timeline-content {
+  min-width: 0;
+}
+
+.biography-timeline-details {
+  border: 1px solid rgba(180, 154, 101, 0.28);
+  border-radius: 18px;
+
+  background-color: rgba(255, 255, 255, 0.22);
+
+  transition:
+    border-color 0.4s ease,
+    background-color 0.4s ease,
+    box-shadow 0.4s ease;
+}
+
+.biography-timeline-details[open] {
+  border-color: rgba(180, 154, 101, 0.6);
+
+  background-color: rgba(255, 255, 255, 0.4);
+
+  box-shadow:
+    0 10px 30px rgba(28, 25, 23, 0.045);
+}
+
+.biography-timeline-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 20px;
+
+  padding: 14px 28px 20px;
+
+  list-style: none;
+
+  cursor: pointer;
+}
+
+.biography-timeline-summary::-webkit-details-marker {
+  display: none;
+}
+
+.biography-timeline-title {
+  color: var(--color-maroon);
+
+  font-size: 1.35rem;
+
+  line-height: 2.5;
+}
+
+.biography-timeline-summary > svg {
+  color: var(--color-gold);
+
+  transition: transform 0.45s var(--ease-premium);
+}
+
+.biography-timeline-details[open]
+  .biography-timeline-summary > svg {
+  transform: rotate(180deg);
+}
+
+.biography-timeline-body {
+  margin-inline: 28px;
+
+  padding: 18px 0 25px;
+
+  border-top: 1px solid
+    rgba(180, 154, 101, 0.25);
+}
+
+.biography-timeline-body p {
+  margin: 0;
+
+  color: var(--color-muted);
+
+  font-size: 1rem;
+
+  line-height: 2.8;
+}
+
+.biography-timeline-link {
+  display: inline-flex;
+  align-items: center;
+
+  gap: 12px;
+
+  margin-top: 18px;
+
+  padding-bottom: 6px;
+
+  border-bottom: 1px solid var(--color-gold);
+
+  color: var(--color-maroon);
+
+  font-size: 0.95rem;
+
+  line-height: 2.5;
+}
+
+.biography-timeline-link svg {
+  transition: transform 0.4s var(--ease-premium);
+}
+
+.biography-timeline-link:hover svg:last-child {
+  transform: translate(-4px, -4px);
+}
+
+.biography-timeline-end {
+  margin-top: 65px;
+}
+
+@media (hover: hover) {
+  .biography-timeline-item:hover
+    .biography-marker-inner {
+    background-color: var(--color-maroon);
+
+    color: var(--color-ivory);
+  }
+
+  .biography-timeline-details:hover {
+    border-color: var(--color-gold);
+  }
+}
+
+/* ========================================
+   LITERARY ACHIEVEMENTS
+======================================== */
+
+.biography-achievements-section {
+  position: relative;
+
+  padding: 105px 0;
+
+  background-color: rgba(180, 154, 101, 0.055);
+
+  border-top: 1px solid rgba(180, 154, 101, 0.2);
+  border-bottom: 1px solid rgba(180, 154, 101, 0.2);
+}
+
+.biography-achievements-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+
+  gap: 28px;
+}
+
+.biography-achievement-card {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  min-height: 300px;
+
+  padding: 40px 30px;
+
+  border: 1px solid rgba(180, 154, 101, 0.3);
+  border-radius: 22px;
+
+  background-color: rgba(255, 255, 255, 0.28);
+
+  text-align: center;
+
+  overflow: hidden;
+
+  transition:
+    transform 0.55s var(--ease-premium),
+    background-color 0.4s ease,
+    border-color 0.4s ease,
+    box-shadow 0.5s ease;
+}
+
+.biography-achievement-number {
+  position: absolute;
+
+  top: 8px;
+  left: 25px;
+
+  color: var(--color-maroon);
+
+  font-size: 4rem;
+  line-height: 1.8;
+
+  opacity: 0.055;
+
+  pointer-events: none;
+}
+
+.biography-achievement-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 80px;
+  height: 80px;
+
+  margin-bottom: 20px;
+
+  border: 1px solid rgba(180, 154, 101, 0.35);
+  border-radius: 50%;
+
+  background-color: rgba(180, 154, 101, 0.08);
+
+  color: var(--color-maroon);
+
+  transition:
+    background-color 0.4s ease,
+    color 0.4s ease;
+}
+
+.biography-achievement-card h3 {
+  margin: 0 0 12px;
+
+  color: var(--color-maroon);
+
+  font-size: 1.5rem;
+
+  line-height: 2.4;
+}
+
+.biography-achievement-card p {
+  margin: 0;
+
+  color: var(--color-muted);
+
+  font-size: 1rem;
+
+  line-height: 2.8;
+}
+
+@media (hover: hover) {
+  .biography-achievement-card:hover {
+    transform: translateY(-7px);
+
+    background-color: rgba(255, 255, 255, 0.48);
+
+    border-color: var(--color-gold);
+
+    box-shadow:
+      0 18px 40px rgba(28, 25, 23, 0.06);
+  }
+
+  .biography-achievement-card:hover
+    .biography-achievement-icon {
+    background-color: var(--color-maroon);
+
+    color: var(--color-gold-light);
+  }
+}
+
+/* ========================================
+   PUBLISHED BOOKS
+======================================== */
+
+.biography-books-section {
+  position: relative;
+
+  padding: 120px 0;
+}
+
+.biography-books-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 25px;
+
+  margin-bottom: 45px;
+
+  padding: 22px 0;
+
+  border-top: 1px solid rgba(180, 154, 101, 0.3);
+  border-bottom: 1px solid rgba(180, 154, 101, 0.3);
+}
+
+.biography-books-count,
+.biography-books-years {
+  display: inline-flex;
+  align-items: center;
+
+  gap: 14px;
+
+  color: var(--color-muted);
+
+  font-size: 1rem;
+
+  line-height: 2.5;
+}
+
+.biography-books-count svg {
+  color: var(--color-gold);
+}
+
+.biography-years-line {
+  width: 55px;
+  height: 1px;
+
+  background-color: var(--color-gold);
+}
+
+.biography-books-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
+
+  column-gap: 30px;
+  row-gap: 60px;
+}
+
+.biography-book-card {
+  min-width: 0;
+
+  text-align: center;
+}
+
+.biography-book-link {
+  display: block;
+
+  color: inherit;
+}
+
+.biography-book-cover {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  aspect-ratio: 0.85;
+
+  padding: 35px 25px;
+
+  border: 1px solid rgba(180, 154, 101, 0.2);
+  border-radius: 20px;
+
+  background-color: rgba(100, 78, 44, 0.035);
+
+  transition:
+    background-color 0.45s ease,
+    border-color 0.45s ease;
+}
+
+.biography-book-number {
+  position: absolute;
+
+  top: 15px;
+  right: 20px;
+
+  color: var(--color-muted);
+
+  font-size: 0.8rem;
+
+  opacity: 0.75;
+}
+
+.biography-book-image-wrapper {
+  width: 72%;
+
+  perspective: 1000px;
+}
+
+.biography-book-image {
+  display: block;
+
+  width: 100%;
+  height: auto;
+
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+
+  border-radius: 4px;
+
+  transform: rotate(-3deg) rotateY(8deg);
+
+  box-shadow:
+    3px 8px 16px rgba(28, 25, 23, 0.18),
+    6px 18px 30px rgba(28, 25, 23, 0.16);
+
+  transition:
+    transform 0.7s var(--ease-premium),
+    box-shadow 0.6s ease;
+}
+
+.biography-book-card:nth-child(even)
+  .biography-book-image {
+  transform: rotate(3deg) rotateY(-8deg);
+}
+
+.biography-book-arrow {
+  position: absolute;
+
+  left: 16px;
+  bottom: 16px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 44px;
+  height: 44px;
+
+  border-radius: 50%;
+
+  background-color: var(--color-maroon);
+
+  color: var(--color-ivory);
+
+  opacity: 0;
+
+  transform: translateY(10px);
+
+  transition:
+    opacity 0.4s ease,
+    transform 0.5s var(--ease-premium);
+}
+
+.biography-book-info {
+  padding-top: 22px;
+}
+
+.biography-book-meta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 12px;
+
+  color: var(--color-muted);
+
+  font-size: 0.9rem;
+
+  line-height: 2.5;
+}
+
+.biography-meta-diamond {
+  color: var(--color-gold);
+
+  font-size: 0.65rem;
+}
+
+.biography-book-info h3 {
+  margin: 5px 0;
+
+  color: var(--color-ink);
+
+  font-size: clamp(1.5rem, 2.3vw, 2rem);
+
+  line-height: 2.4;
+
+  transition: color 0.35s ease;
+}
+
+.biography-book-read {
+  position: relative;
+
+  display: inline-flex;
+  align-items: center;
+
+  gap: 10px;
+
+  margin-top: 8px;
+
+  padding-bottom: 5px;
+
+  color: var(--color-maroon);
+
+  font-size: 0.95rem;
+
+  line-height: 2.5;
+}
+
+.biography-book-read::after {
+  content: "";
+
+  position: absolute;
+
+  right: 50%;
+  bottom: 0;
+
+  width: 30%;
+  height: 1px;
+
+  transform: translateX(50%);
+
+  background-color: var(--color-gold);
+
+  transition: width 0.5s var(--ease-premium);
+}
+
+.biography-books-footer {
+  display: flex;
+  justify-content: center;
+
+  margin-top: 70px;
+}
+
+@media (hover: hover) {
+  .biography-book-link:hover .biography-book-cover {
+    background-color: rgba(180, 154, 101, 0.1);
+
+    border-color: rgba(180, 154, 101, 0.5);
+  }
+
+  .biography-book-link:hover .biography-book-image {
+    transform:
+      translateY(-12px)
+      rotate(0deg)
+      rotateY(0deg);
+
+    box-shadow:
+      5px 15px 30px rgba(28, 25, 23, 0.2),
+      8px 25px 40px rgba(28, 25, 23, 0.17);
+  }
+
+  .biography-book-link:hover .biography-book-arrow {
+    opacity: 1;
+
+    transform: translateY(0);
+  }
+
+  .biography-book-link:hover h3 {
+    color: var(--color-maroon);
+  }
+
+  .biography-book-link:hover
+    .biography-book-read::after {
+    width: 100%;
+  }
+}
+
+/* ========================================
+   LITERARY LEGACY
+======================================== */
+
+.biography-legacy-section {
+  position: relative;
+
+  padding: 100px 0 125px;
+
+  border-top: 1px solid rgba(180, 154, 101, 0.3);
+
+  background-color: rgba(180, 154, 101, 0.045);
+}
+
+.biography-legacy-content {
+  max-width: 900px;
+
+  margin-inline: auto;
+
+  text-align: center;
+}
+
+.biography-legacy-ornament {
+  margin-bottom: 35px;
+}
+
+.biography-legacy-content .biography-eyebrow {
+  justify-content: center;
+}
+
+.biography-legacy-content h2 {
+  margin: 20px 0;
+
+  font-size: clamp(2.4rem, 4.5vw, 4.5rem);
+}
+
+.biography-legacy-content > p {
+  max-width: 720px;
+
+  margin-inline: auto;
+
+  color: var(--color-muted);
+
+  font-size: 1.15rem;
+
+  line-height: 2.9;
+}
+
+.biography-legacy-actions {
+  justify-content: center;
+
+  margin-top: 45px;
+}
+
+.biography-legacy-content
+  .biography-section-divider {
+  margin-top: 60px;
+}
+
+.biography-legacy-content
+  .biography-demo-notice {
+  margin-top: 25px;
+
+  font-size: 0.9rem;
+
+  line-height: 2.6;
+}
+
+/* ========================================
+   HERO ENTRANCE ANIMATIONS
+======================================== */
+
+@keyframes biographyFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes biographyPortraitReveal {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .biography-hero-content {
+    animation:
+      biographyFadeUp 0.9s var(--ease-premium)
+      backwards;
+  }
+
+  .biography-portrait-image {
+    animation:
+      biographyPortraitReveal 1.1s
+      var(--ease-premium) 0.15s backwards;
+  }
+
+  .biography-signature-card {
+    animation:
+      biographyFadeUp 0.8s
+      var(--ease-premium) 0.65s backwards;
+  }
+
+  .biography-timeline-details[open]
+    .biography-timeline-body {
+    animation:
+      biographyFadeUp 0.4s
+      var(--ease-premium);
+  }
+}
+
+/* ========================================
+   TABLET
+======================================== */
+
+@media (max-width: 1100px) {
+  .biography-hero-grid {
+    gap: 50px;
+  }
+
+  .biography-hero-content h1 {
+    font-size: 4.5rem;
+  }
+
+  .biography-portrait-area {
+    padding-inline: 35px;
+  }
+
+  .biography-signature-card {
+    right: -20px;
+
+    min-width: 210px;
+
+    padding: 18px 25px 24px;
+  }
+
+  .biography-signature-name {
+    font-size: 1.4rem;
+  }
+
+  .biography-story-grid {
+    gap: 65px;
+  }
+
+  .biography-books-grid {
+    grid-template-columns:
+      repeat(3, minmax(0, 1fr));
+
+    column-gap: 25px;
+    row-gap: 50px;
+  }
+}
+
+/* ========================================
+   SMALL TABLET
+======================================== */
+
+@media (max-width: 950px) {
+  .biography-hero {
+    padding-top: 140px;
+  }
+
+  .biography-hero-grid {
+    grid-template-columns: 1fr;
+
+    gap: 50px;
+
+    padding-bottom: 75px;
+  }
+
+  .biography-portrait-area {
+    grid-row: 1;
+
+    width: 100%;
+
+    max-width: 500px;
+
+    margin-inline: auto;
+  }
+
+  .biography-hero-content {
+    max-width: 680px;
+
+    margin-inline: auto;
+
+    text-align: center;
+  }
+
+  .biography-hero-content .biography-eyebrow,
+  .biography-personal-info,
+  .biography-hero-actions {
+    justify-content: center;
+  }
+
+  .biography-story-section {
+    padding: 85px 0;
+  }
+
+  .biography-story-grid {
+    grid-template-columns: 1fr;
+
+    gap: 45px;
+  }
+
+  .biography-story-heading {
+    position: static;
+
+    text-align: center;
+  }
+
+  .biography-story-heading .biography-eyebrow,
+  .biography-story-ornament {
+    justify-content: center;
+  }
+
+  .biography-story-heading h2 {
+    max-width: none;
+  }
+
+  .biography-story-content {
+    max-width: 700px;
+
+    margin-inline: auto;
+  }
+
+  .biography-quote-section {
+    padding: 80px 0;
+  }
+
+  .biography-timeline-section,
+  .biography-books-section,
+  .biography-achievements-section {
+    padding: 85px 0;
+  }
+
+  .biography-timeline {
+    --timeline-year-width: 90px;
+    --timeline-marker-width: 50px;
+    --timeline-gap: 22px;
+  }
+
+  .biography-timeline-track {
+    top: 25px;
+    bottom: 25px;
+  }
+
+  .biography-timeline-year {
+    min-height: 50px;
+
+    font-size: 1.4rem;
+  }
+}
+
+/* ========================================
+   MOBILE
+======================================== */
+
+@media (max-width: 600px) {
+  .biography-container {
+    width: 90%;
+  }
+
+  /* Hero */
+
+  .biography-hero {
+    padding-top: 115px;
+  }
+
+  .biography-hero-grid {
+    gap: 38px;
+
+    padding-bottom: 60px;
+  }
+
+  .biography-watermark {
+    top: 400px;
+    right: -30px;
+
+    font-size: 15rem;
+
+    opacity: 0.025;
+  }
+
+  .biography-background-rings {
+    width: 400px;
+    height: 400px;
+
+    left: -190px;
+    top: -80px;
+  }
+
+  .biography-eyebrow {
+    gap: 12px;
+
+    font-size: 0.9rem;
+  }
+
+  .biography-eyebrow-line {
+    width: 40px;
+  }
+
+  .biography-hero-content h1 {
+    margin: 10px 0;
+
+    font-size: clamp(3rem, 12vw, 4rem);
+
+    line-height: 2.1;
+  }
+
+  .biography-profession {
+    font-size: 1.2rem;
+  }
+
+  .biography-personal-info {
+    gap: 15px;
+
+    margin: 20px 0 25px;
+
+    padding: 15px 0;
+  }
+
+  .biography-personal-item {
+    gap: 8px;
+
+    font-size: 0.85rem;
+  }
+
+  .biography-personal-item svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .biography-introduction,
+  .biography-short-description {
+    font-size: 1rem;
+
+    line-height: 2.9;
+  }
+
+  /* Portrait */
+
+  .biography-portrait-area {
+    max-width: 380px;
+
+    padding: 28px 32px 45px;
+  }
+
+  .biography-portrait-frame {
+    inset: -16px 16px 16px -16px;
+  }
+
+  .biography-portrait-frame-secondary {
+    inset: -9px 9px 9px -9px;
+  }
+
+  .biography-portrait-sparkle {
+    width: 36px;
+    height: 36px;
+
+    top: -34px;
+    left: -34px;
+  }
+
+  .biography-portrait-sparkle svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .biography-signature-card {
+    right: -20px;
+    bottom: -25px;
+
+    min-width: 180px;
+
+    gap: 13px;
+
+    padding: 15px 20px 20px;
+  }
+
+  .biography-signature-card > svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .biography-signature-name {
+    font-size: 1.2rem;
+  }
+
+  .biography-signature-title {
+    font-size: 0.75rem;
+  }
+
+  .biography-portrait-years {
+    left: -32px;
+
+    bottom: 20px;
+
+    gap: 10px;
+
+    font-size: 0.75rem;
+  }
+
+  .biography-portrait-year-line {
+    height: 35px;
+  }
+
+  /* Statistics */
+
+  .biography-statistics {
+    margin-top: 28px;
+
+    padding: 18px 0;
+  }
+
+  .biography-stat {
+    gap: 6px;
+
+    padding-inline: 5px;
+  }
+
+  .biography-stat-value {
+    font-size: 2.35rem;
+  }
+
+  .biography-stat-label {
+    font-size: 0.78rem;
+  }
+
+  /* Buttons */
+
+  .biography-hero-actions,
+  .biography-legacy-actions {
+    gap: 12px;
+
+    margin-top: 28px;
+  }
+
+  .biography-primary-btn,
+  .biography-secondary-btn {
+    min-height: 54px;
+
+    gap: 9px;
+
+    padding: 7px 19px 12px;
+
+    font-size: 0.9rem;
+  }
+
+  .biography-primary-btn svg,
+  .biography-secondary-btn svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  /* Section headings */
+
+  .biography-section-header {
+    margin-bottom: 40px;
+  }
+
+  .biography-section-header h2,
+  .biography-story-heading h2,
+  .biography-legacy-content h2 {
+    margin: 10px 0 15px;
+
+    font-size: clamp(2.2rem, 9vw, 3rem);
+
+    line-height: 2.2;
+  }
+
+  .biography-section-description {
+    font-size: 0.95rem;
+
+    line-height: 2.8;
+  }
+
+  .biography-section-divider {
+    margin-top: 25px;
+  }
+
+  .biography-section-divider span,
+  .biography-story-ornament span,
+  .biography-quote-divider span,
+  .biography-timeline-end span,
+  .biography-legacy-ornament span {
+    width: 55px;
+  }
+
+  /* Biography */
+
+  .biography-story-section {
+    padding: 65px 0;
+
+    scroll-margin-top: 80px;
+  }
+
+  .biography-story-grid {
+    gap: 35px;
+  }
+
+  .biography-story-ornament {
+    margin-top: 20px;
+  }
+
+  .biography-story-ornament svg {
+    width: 28px;
+    height: 28px;
+  }
+
+  .biography-story-item {
+    padding-bottom: 28px;
+
+    margin-bottom: 28px;
+  }
+
+  .biography-story-item-header {
+    gap: 13px;
+
+    margin-bottom: 12px;
+  }
+
+  .biography-story-number {
+    font-size: 1rem;
+  }
+
+  .biography-story-line {
+    width: 35px;
+  }
+
+  .biography-story-item h3 {
+    font-size: 1.4rem;
+  }
+
+  .biography-story-item p {
+    font-size: 1rem;
+
+    line-height: 2.9;
+  }
+
+  /* Quote */
+
+  .biography-quote-section {
+    padding: 65px 0;
+  }
+
+  .biography-quote-icon {
+    width: 42px;
+    height: 42px;
+
+    margin-bottom: 18px;
+  }
+
+  .biography-quote-watermark {
+    font-size: 13rem;
+  }
+
+  .biography-quote-content blockquote {
+    font-size: 1.45rem;
+
+    line-height: 2.8;
+  }
+
+  .biography-quote-divider {
+    margin-top: 25px;
+  }
+
+  .biography-quote-content figcaption {
+    margin-top: 18px;
+
+    font-size: 1.05rem;
+  }
+
+  /* Timeline */
+
+  .biography-timeline-section {
+    padding: 70px 0;
+  }
+
+  .biography-timeline {
+    --timeline-marker-width: 40px;
+    --timeline-gap: 14px;
+  }
+
+  .biography-timeline-track {
+    right: 19px;
+
+    top: 20px;
+    bottom: 20px;
+  }
+
+  .biography-timeline-list {
+    gap: 25px;
+  }
+
+  .biography-timeline-item {
+    grid-template-columns: 40px minmax(0, 1fr);
+
+    column-gap: 14px;
+    row-gap: 8px;
+  }
+
+  .biography-timeline-marker {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .biography-marker-inner {
+    width: 30px;
+    height: 30px;
+  }
+
+  .biography-marker-inner svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  .biography-timeline-year {
+    grid-column: 2;
+    grid-row: 1;
+
+    justify-content: flex-start;
+
+    min-height: 40px;
+
+    font-size: 1.25rem;
+  }
+
+  .biography-timeline-content {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .biography-timeline-details {
+    border-radius: 14px;
+  }
+
+  .biography-timeline-summary {
+    gap: 12px;
+
+    padding: 11px 16px 16px;
+  }
+
+  .biography-timeline-title {
+    font-size: 1.1rem;
+  }
+
+  .biography-timeline-summary > svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  .biography-timeline-body {
+    margin-inline: 16px;
+
+    padding: 14px 0 20px;
+  }
+
+  .biography-timeline-body p {
+    font-size: 0.92rem;
+  }
+
+  .biography-timeline-link {
+    font-size: 0.85rem;
+  }
+
+  .biography-timeline-end {
+    margin-top: 45px;
+  }
+
+  /* Achievements */
+
+  .biography-achievements-section {
+    padding: 70px 0;
+  }
+
+  .biography-achievements-grid {
+    grid-template-columns: 1fr;
+
+    gap: 20px;
+  }
+
+  .biography-achievement-card {
+    min-height: 255px;
+
+    padding: 30px 22px;
+
+    border-radius: 18px;
+  }
+
+  .biography-achievement-icon {
+    width: 68px;
+    height: 68px;
+  }
+
+  .biography-achievement-icon svg {
+    width: 27px;
+    height: 27px;
+  }
+
+  .biography-achievement-card h3 {
+    font-size: 1.35rem;
+  }
+
+  .biography-achievement-card p {
+    font-size: 0.95rem;
+  }
+
+  /* Books collection */
+
+  .biography-books-section {
+    padding: 70px 0;
+  }
+
+  .biography-books-toolbar {
+    gap: 15px;
+
+    margin-bottom: 35px;
+
+    padding: 18px 0;
+  }
+
+  .biography-books-count,
+  .biography-books-years {
+    gap: 9px;
+
+    font-size: 0.85rem;
+  }
+
+  .biography-years-line {
+    width: 30px;
+  }
+
+  .biography-books-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+    column-gap: 15px;
+    row-gap: 38px;
+  }
+
+  .biography-book-cover {
+    aspect-ratio: 0.75;
+
+    padding: 28px 12px 22px;
+
+    border-radius: 15px;
+  }
+
+  .biography-book-number {
+    top: 8px;
+    right: 12px;
+
+    font-size: 0.7rem;
+  }
+
+  .biography-book-image-wrapper {
+    width: 82%;
+  }
+
+  .biography-book-arrow {
+    display: none;
+  }
+
+  .biography-book-info {
+    padding-top: 15px;
+  }
+
+  .biography-book-meta {
+    gap: 8px;
+
+    font-size: 0.8rem;
+  }
+
+  .biography-book-info h3 {
+    font-size: 1.35rem;
+
+    line-height: 2.3;
+  }
+
+  .biography-book-read {
+    gap: 7px;
+
+    font-size: 0.85rem;
+  }
+
+  .biography-books-footer {
+    margin-top: 45px;
+  }
+
+  /* Legacy */
+
+  .biography-legacy-section {
+    padding: 70px 0 85px;
+  }
+
+  .biography-legacy-ornament {
+    margin-bottom: 25px;
+  }
+
+  .biography-legacy-ornament svg {
+    width: 30px;
+    height: 30px;
+  }
+
+  .biography-legacy-content > p {
+    font-size: 1rem;
+
+    line-height: 2.8;
+  }
+
+  .biography-legacy-content
+    .biography-section-divider {
+    margin-top: 45px;
+  }
+
+  .biography-legacy-content
+    .biography-demo-notice {
+    font-size: 0.8rem;
+  }
+}
+
+/* ========================================
+   SMALL MOBILE
+======================================== */
+
+@media (max-width: 360px) {
+  .biography-hero-content h1 {
+    font-size: 2.8rem;
+  }
+
+  .biography-personal-info {
+    gap: 12px;
+  }
+
+  .biography-info-separator {
+    display: none;
+  }
+
+  .biography-stat-value {
+    font-size: 2rem;
+  }
+
+  .biography-stat-label {
+    font-size: 0.72rem;
+  }
+
+  .biography-hero-actions,
+  .biography-legacy-actions {
+    flex-direction: column;
+  }
+
+  .biography-hero-actions a,
+  .biography-legacy-actions a {
+    width: 100%;
+  }
+
+  .biography-book-info h3 {
+    font-size: 1.2rem;
+  }
+
+  .biography-timeline-item {
+    column-gap: 10px;
+  }
+
+  .biography-timeline-summary {
+    padding-inline: 12px;
+  }
+
+  .biography-timeline-body {
+    margin-inline: 12px;
+  }
+}
+
+/* ========================================
+   KEYBOARD ACCESSIBILITY
+======================================== */
+
+.biography-page a:focus-visible,
+.biography-page button:focus-visible,
+.biography-page summary:focus-visible {
+  outline: 2px solid var(--color-maroon);
+  outline-offset: 5px;
+}
+
+.biography-book-link:focus-visible
+  .biography-book-arrow {
+  opacity: 1;
+
+  transform: translateY(0);
+}
+
+/* ========================================
+   REDUCED MOTION
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .biography-page *,
+  .biography-page *::before,
+  .biography-page *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .biography-page a:hover,
+  .biography-page article:hover,
+  .biography-page a:hover img,
+  .biography-page a:hover svg,
+  .biography-portrait-wrapper:hover
+    .biography-portrait-image img {
+    transform: none;
+  }
+}
+/* ========================================
+   FEATURED QUOTATION — BACKGROUND FIX
+======================================== */
+
+.biography-quote-section {
+  position: relative;
+
+  isolation: isolate;
+
+  background-color: #501828;
+
+  background-image:
+    radial-gradient(
+      ellipse at 70% 30%,
+      rgba(143, 65, 84, 0.32),
+      transparent 65%
+    ),
+    linear-gradient(
+      135deg,
+      #42131f 0%,
+      #641f32 50%,
+      #451421 100%
+    );
+
+  color: #f5f0e6;
+
+  overflow: hidden;
+}
+
+.biography-quote-section::before {
+  content: "";
+
+  position: absolute;
+
+  inset: 0;
+
+  background-image:
+    url("/images/textures/paper.svg");
+
+  opacity: 0.045;
+
+  pointer-events: none;
+
+  z-index: -1;
+}
+
+.biography-quote-section::after {
+  content: "";
+
+  position: absolute;
+
+  inset: 18px;
+
+  border: 1px solid
+    rgba(216, 194, 148, 0.18);
+
+  pointer-events: none;
+
+  z-index: 0;
+}
+
+.biography-quote-section .biography-container {
+  position: relative;
+
+  z-index: 2;
+}
+
+.biography-quote-content blockquote {
+  color: #fff9ee;
+}
+
+.biography-quote-icon {
+  color: #d8c294;
+
+  opacity: 0.9;
+}
+
+.biography-quote-content figcaption {
+  color: #e6cf9e;
+}
+
+.biography-quote-divider {
+  color: #d8c294;
+}
+
+.biography-quote-divider span {
+  background-color:
+    rgba(216, 194, 148, 0.5);
+}
+
+.biography-quote-watermark {
+  color: #d8c294;
+
+  opacity: 0.055;
+}
+
+.biography-quote-rings span {
+  border-color:
+    rgba(216, 194, 148, 0.14);
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+  .biography-quote-section::after {
+    inset: 10px;
+  }
+
+  .biography-quote-content {
+    padding-inline: 12px;
+  }
+}

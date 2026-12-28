@@ -1,0 +1,379 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 600 900"
+  width="600"
+  height="900"
+  role="img"
+  aria-labelledby="title"
+>
+  <title id="title">دل کی بات</title>
+
+  <defs>
+
+    <!-- Chocolate Leather Background -->
+    <linearGradient id="background"
+                    x1="0" y1="0"
+                    x2="1" y2="1">
+      <stop offset="0%" stop-color="#24150F"/>
+      <stop offset="45%" stop-color="#573525"/>
+      <stop offset="100%" stop-color="#1E100B"/>
+    </linearGradient>
+
+    <!-- Antique Gold -->
+    <linearGradient id="gold">
+      <stop offset="0%" stop-color="#A57B42"/>
+      <stop offset="45%" stop-color="#F3D69A"/>
+      <stop offset="100%" stop-color="#B28A4E"/>
+    </linearGradient>
+
+    <!-- Vintage Letter Paper -->
+    <linearGradient id="paper"
+                    x1="0" y1="0"
+                    x2="0.7" y2="1">
+      <stop offset="0%" stop-color="#F7E8C8"/>
+      <stop offset="100%" stop-color="#BF9864"/>
+    </linearGradient>
+
+    <!-- Book Binding -->
+    <linearGradient id="spine">
+      <stop offset="0%" stop-color="#000"
+            stop-opacity="0"/>
+      <stop offset="70%" stop-color="#000"
+            stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#FFF"
+            stop-opacity="0.1"/>
+    </linearGradient>
+
+    <!-- Leather Texture -->
+    <filter id="texture">
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.65"
+        numOctaves="4"
+        stitchTiles="stitch"
+      />
+    </filter>
+
+    <!-- Letter Shadow -->
+    <filter id="shadow"
+            x="-30%" y="-30%"
+            width="160%" height="160%">
+      <feDropShadow
+        dx="5"
+        dy="12"
+        stdDeviation="10"
+        flood-color="#130905"
+        flood-opacity="0.55"
+      />
+    </filter>
+
+    <!-- Corner Decoration -->
+    <g id="corner"
+       stroke="#C5A168"
+       stroke-width="1.5"
+       fill="none">
+
+      <path d="M0 75 Q0 0 75 0"/>
+      <path d="M0 50 Q15 15 50 0"/>
+      <path d="M12 12 Q45 10 12 45 Z"/>
+
+      <circle cx="15" cy="15" r="4"
+              fill="#C5A168"/>
+
+    </g>
+
+    <!-- Handwriting Illustration -->
+    <g id="writing"
+       fill="none"
+       stroke="#725338"
+       stroke-width="2"
+       stroke-linecap="round">
+
+      <path d="M0 0
+               Q12 -7 23 0
+               T46 0 T69 0
+               T92 0 T115 0
+               T138 0 T161 0"/>
+
+    </g>
+
+  </defs>
+
+  <!-- Background -->
+  <rect width="600" height="900"
+        fill="url(#background)"/>
+
+  <!-- Leather Grain -->
+  <rect width="600" height="900"
+        filter="url(#texture)"
+        opacity="0.12"/>
+
+  <!-- Hardcover Spine -->
+  <rect x="555" width="45" height="900"
+        fill="url(#spine)"/>
+
+  <!-- Golden Borders -->
+  <rect
+    x="26" y="26"
+    width="530" height="848"
+    fill="none"
+    stroke="url(#gold)"
+    stroke-width="3"
+  />
+
+  <rect
+    x="36" y="36"
+    width="510" height="828"
+    fill="none"
+    stroke="#AC8752"
+    stroke-width="1"
+  />
+
+  <!-- Corner Ornaments -->
+  <use href="#corner"
+       transform="translate(45 45)"/>
+
+  <use href="#corner"
+       transform="translate(537 45) scale(-1 1)"/>
+
+  <use href="#corner"
+       transform="translate(45 855) scale(1 -1)"/>
+
+  <use href="#corner"
+       transform="translate(537 855) scale(-1 -1)"/>
+
+  <!-- Top Decorative Lines -->
+  <g stroke="#D2AF72" fill="none">
+    <path d="M145 120 H260 M320 120 H435"/>
+
+    <path
+      d="M290 102
+         L305 120
+         L290 138
+         L275 120 Z"
+      fill="#C5A168"
+    />
+  </g>
+
+  <!-- Category -->
+  <text
+    x="290"
+    y="193"
+    text-anchor="middle"
+    direction="rtl"
+    font-family="Noto Nastaliq Urdu, serif"
+    font-size="28"
+    fill="#D1B181"
+  >
+    نثری مجموعہ
+  </text>
+
+  <!-- Book Title -->
+  <text
+    x="290"
+    y="320"
+    text-anchor="middle"
+    direction="rtl"
+    font-family="Noto Nastaliq Urdu, serif"
+    font-size="83"
+    fill="url(#gold)"
+  >
+    دل کی بات
+  </text>
+
+  <!-- Decorative Separator -->
+  <path
+    d="M170 370 H410"
+    stroke="#C5A168"
+    stroke-width="1"
+  />
+
+  <circle cx="290" cy="370"
+          r="5" fill="#D8B878"/>
+
+  <!-- Back Letter -->
+  <g transform="rotate(10 290 565)"
+     filter="url(#shadow)">
+
+    <rect
+      x="155" y="435"
+      width="260" height="260"
+      rx="3"
+      fill="#BB925D"
+    />
+
+    <rect
+      x="167" y="447"
+      width="236" height="236"
+      fill="none"
+      stroke="#876039"
+      stroke-width="1"
+    />
+
+  </g>
+
+  <!-- Front Letter -->
+  <g transform="rotate(-10 275 560)"
+     filter="url(#shadow)">
+
+    <rect
+      x="135" y="425"
+      width="265" height="270"
+      rx="3"
+      fill="url(#paper)"
+    />
+
+    <rect
+      x="135" y="425"
+      width="265" height="270"
+      filter="url(#texture)"
+      opacity="0.13"
+    />
+
+    <rect
+      x="147" y="437"
+      width="241" height="246"
+      fill="none"
+      stroke="#A37B49"
+      stroke-width="1"
+    />
+
+    <!-- Handwritten Lines -->
+    <g opacity="0.65">
+      <use href="#writing"
+           transform="translate(174 475) scale(1.1 1)"/>
+
+      <use href="#writing"
+           transform="translate(174 500) scale(1.15 1)"/>
+
+      <use href="#writing"
+           transform="translate(174 525) scale(.95 1)"/>
+
+      <use href="#writing"
+           transform="translate(174 550) scale(1.12 1)"/>
+
+      <use href="#writing"
+           transform="translate(174 575) scale(1.03 1)"/>
+
+      <use href="#writing"
+           transform="translate(174 600) scale(.75 1)"/>
+    </g>
+
+    <!-- Signature Flourish -->
+    <path
+      d="M178 643
+         C200 610 227 657 241 635
+         C260 611 274 661 307 636"
+      fill="none"
+      stroke="#70442E"
+      stroke-width="2"
+    />
+
+  </g>
+
+  <!-- Wax Seal -->
+  <g filter="url(#shadow)">
+
+    <circle
+      cx="206" cy="650"
+      r="37"
+      fill="#762738"
+      stroke="#4D1723"
+      stroke-width="3"
+    />
+
+    <circle
+      cx="206" cy="650"
+      r="27"
+      fill="none"
+      stroke="#B56360"
+      stroke-width="2"
+    />
+
+    <path
+      d="M206 632
+         L219 650
+         L206 668
+         L193 650 Z"
+      fill="#D0A16B"
+    />
+
+  </g>
+
+  <!-- Golden Feather Pen -->
+  <g filter="url(#shadow)">
+
+    <path
+      d="M318 644
+         C310 550 346 440 493 393
+         C490 453 472 511 437 551
+         L425 535
+         L430 566
+         C402 599 363 621 318 644Z"
+      fill="url(#gold)"
+      stroke="#916536"
+      stroke-width="2"
+    />
+
+    <!-- Feather Shaft -->
+    <path
+      d="M287 685
+         Q354 526 480 410"
+      fill="none"
+      stroke="#724723"
+      stroke-width="4"
+      stroke-linecap="round"
+    />
+
+    <!-- Feather Details -->
+    <g
+      fill="none"
+      stroke="#926A38"
+      stroke-width="1.7"
+      stroke-linecap="round"
+    >
+      <path d="M335 592 L328 541"/>
+      <path d="M354 558 L349 500"/>
+      <path d="M375 525 L378 462"/>
+      <path d="M399 492 L414 435"/>
+      <path d="M425 464 L451 417"/>
+
+      <path d="M338 590 L395 576"/>
+      <path d="M357 554 L431 529"/>
+      <path d="M378 520 L456 492"/>
+      <path d="M402 489 L474 457"/>
+    </g>
+
+  </g>
+
+  <!-- Bottom Ornament -->
+  <g stroke="#C4A16B" fill="none">
+
+    <path d="M140 751 H255 M325 751 H440"/>
+
+    <path
+      d="M290 736
+         L305 751
+         L290 766
+         L275 751 Z"
+    />
+
+    <circle cx="290" cy="751"
+            r="5" fill="#C4A16B"/>
+
+  </g>
+
+  <!-- Author Name -->
+  <text
+    x="290"
+    y="825"
+    text-anchor="middle"
+    direction="rtl"
+    font-family="Noto Nastaliq Urdu, serif"
+    font-size="34"
+    fill="#E4C38D"
+  >
+    مہر آرا سحر
+  </text>
+
+</svg>

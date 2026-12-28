@@ -1,0 +1,57 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 64 64"
+  width="64"
+  height="64"
+  fill="none"
+>
+  <title>ورق</title>
+
+  <!-- Maroon Background -->
+  <rect
+    width="64"
+    height="64"
+    rx="14"
+    fill="#641F32"
+  />
+
+  <!-- Open Book -->
+  <g
+    stroke="#F5F0E6"
+    stroke-width="2.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path
+      d="M32 49
+         C25 43 17 41 9 43
+         L9 19
+         C19 18 26 22 32 29
+         Z"
+    />
+
+    <path
+      d="M32 49
+         C39 43 47 41 55 43
+         L55 19
+         C45 18 38 22 32 29
+         Z"
+    />
+
+    <path d="M32 29 L32 49"/>
+  </g>
+
+  <!-- Golden Diamond -->
+  <path
+    d="M32 7 L37 14 L32 21 L27 14 Z"
+    fill="#B49A65"
+  />
+
+  <!-- Decorative Curve -->
+  <path
+    d="M18 49 Q32 59 46 49"
+    stroke="#B49A65"
+    stroke-width="2"
+    stroke-linecap="round"
+  />
+</svg>

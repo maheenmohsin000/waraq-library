@@ -1,0 +1,468 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 600 900"
+  width="600"
+  height="900"
+  role="img"
+  aria-labelledby="title"
+>
+  <title id="title">خوابوں کی دنیا</title>
+
+  <defs>
+
+    <!-- Midnight Sky -->
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#080E26"/>
+      <stop offset="45%" stop-color="#182B52"/>
+      <stop offset="75%" stop-color="#243B65"/>
+      <stop offset="100%" stop-color="#080E25"/>
+    </linearGradient>
+
+    <!-- Gold Foil -->
+    <linearGradient id="gold">
+      <stop offset="0%" stop-color="#AF8545"/>
+      <stop offset="45%" stop-color="#F9E4AC"/>
+      <stop offset="75%" stop-color="#D8B56E"/>
+      <stop offset="100%" stop-color="#A47B3B"/>
+    </linearGradient>
+
+    <!-- Moonlight -->
+    <radialGradient id="moonlight">
+      <stop offset="0%" stop-color="#F7DDA0"
+            stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#F7DDA0"
+            stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Water -->
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#263C62"/>
+      <stop offset="100%" stop-color="#101B38"/>
+    </linearGradient>
+
+    <!-- Hardcover Spine -->
+    <linearGradient id="spine">
+      <stop offset="0%" stop-color="#000000"
+            stop-opacity="0"/>
+      <stop offset="70%" stop-color="#000000"
+            stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#FFFFFF"
+            stop-opacity="0.1"/>
+    </linearGradient>
+
+    <!-- Paper Texture -->
+    <filter id="grain">
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.75"
+        numOctaves="3"
+        stitchTiles="stitch"
+      />
+    </filter>
+
+    <!-- Decorative Star -->
+    <g id="star" fill="#F3D99A">
+      <path d="M0 -12
+               L3 -3
+               L12 0
+               L3 3
+               L0 12
+               L-3 3
+               L-12 0
+               L-3 -3 Z"/>
+    </g>
+
+    <!-- Corner Ornament -->
+    <g id="corner"
+       fill="none"
+       stroke="#C9A765"
+       stroke-width="1.6">
+
+      <path d="M0 85 Q0 0 85 0"/>
+      <path d="M0 60 Q15 15 60 0"/>
+      <path d="M12 12 Q45 12 12 45 Z"/>
+      <path d="M18 68 Q60 60 68 18"/>
+
+      <circle cx="15" cy="15" r="3"
+              fill="#D4B16F"/>
+
+    </g>
+
+    <!-- Palace Minaret -->
+    <g id="tower">
+
+      <path
+        d="M-12 0 L-8 -120
+           H8 L12 0 Z"
+        fill="#101B35"
+        stroke="#D4B16F"
+        stroke-width="2"
+      />
+
+      <rect
+        x="-15" y="-125"
+        width="30" height="8"
+        fill="#C6A15D"
+      />
+
+      <rect
+        x="-13" y="-75"
+        width="26" height="5"
+        fill="#C6A15D"
+      />
+
+      <path
+        d="M-10 -125
+           V-144
+           Q0 -165 10 -144
+           V-125 Z"
+        fill="#17294A"
+        stroke="#D4B16F"
+        stroke-width="2"
+      />
+
+      <path
+        d="M-13 -148
+           Q-13 -163 0 -171
+           Q13 -163 13 -148 Z"
+        fill="url(#gold)"
+      />
+
+      <path
+        d="M0 -171 V-184"
+        stroke="#D4B16F"
+        stroke-width="2"
+      />
+
+      <circle cy="-185" r="3"
+              fill="#F5DA95"/>
+
+      <path
+        d="M0 -110 V-82 M0 -60 V-20"
+        stroke="#A38047"
+        stroke-width="1.5"
+      />
+
+    </g>
+
+    <!-- Palace Windows -->
+    <g id="window">
+      <path
+        d="M-10 0
+           V-28
+           Q0 -49 10 -28
+           V0 Z"
+        fill="#E2BD74"
+        stroke="#F1D99A"
+        stroke-width="1"
+      />
+
+      <path
+        d="M0 -36 V0"
+        stroke="#715531"
+        stroke-width="1"
+      />
+    </g>
+
+  </defs>
+
+  <!-- Background -->
+  <rect width="600" height="900" fill="url(#sky)"/>
+
+  <!-- Texture -->
+  <rect width="600" height="900"
+        filter="url(#grain)"
+        opacity="0.09"/>
+
+  <!-- Binding -->
+  <rect x="555" width="45" height="900"
+        fill="url(#spine)"/>
+
+  <!-- Golden Frame -->
+  <rect
+    x="26" y="26"
+    width="530" height="848"
+    fill="none"
+    stroke="url(#gold)"
+    stroke-width="3"
+  />
+
+  <rect
+    x="36" y="36"
+    width="510" height="828"
+    fill="none"
+    stroke="#B99A60"
+    stroke-width="1"
+  />
+
+  <!-- Corner Artwork -->
+  <use href="#corner"
+       transform="translate(45 45)"/>
+
+  <use href="#corner"
+       transform="translate(537 45) scale(-1 1)"/>
+
+  <use href="#corner"
+       transform="translate(45 855) scale(1 -1)"/>
+
+  <use href="#corner"
+       transform="translate(537 855) scale(-1 -1)"/>
+
+  <!-- Top Ornament -->
+  <path
+    d="M145 108 H260 M320 108 H435"
+    stroke="#C9A765"
+    stroke-width="1.5"
+  />
+
+  <use href="#star"
+       transform="translate(290 108) scale(1.5)"/>
+
+  <!-- Category -->
+  <text
+    x="290"
+    y="175"
+    text-anchor="middle"
+    direction="rtl"
+    font-family="Noto Nastaliq Urdu, serif"
+    font-size="27"
+    fill="#D4B16F"
+  >
+    مجموعۂ نظم
+  </text>
+
+  <!-- Main Book Title -->
+  <text
+    x="290"
+    y="285"
+    text-anchor="middle"
+    direction="rtl"
+    font-family="Noto Nastaliq Urdu, serif"
+    font-size="65"
+    fill="url(#gold)"
+  >
+    خوابوں کی دنیا
+  </text>
+
+  <!-- Moonlight -->
+  <circle
+    cx="290"
+    cy="395"
+    r="150"
+    fill="url(#moonlight)"
+  />
+
+  <!-- Crescent Moon -->
+  <path
+    d="M326 386
+       A52 52 0 1 1 278 328
+       A43 43 0 0 0 326 386 Z"
+    fill="url(#gold)"
+  />
+
+  <!-- Large Stars -->
+  <use href="#star"
+       transform="translate(180 360) scale(.8)"/>
+
+  <use href="#star"
+       transform="translate(390 345) scale(.7)"/>
+
+  <use href="#star"
+       transform="translate(438 412) scale(.9)"/>
+
+  <use href="#star"
+       transform="translate(140 435) scale(.6)"/>
+
+  <use href="#star"
+       transform="translate(350 424) scale(.5)"/>
+
+  <!-- Small Stars -->
+  <g fill="#F4DFB1">
+
+    <circle cx="110" cy="330" r="2"/>
+    <circle cx="148" cy="387" r="2.5"/>
+    <circle cx="216" cy="417" r="2"/>
+    <circle cx="185" cy="457" r="2"/>
+    <circle cx="120" cy="490" r="2"/>
+    <circle cx="475" cy="325" r="2"/>
+    <circle cx="420" cy="370" r="2"/>
+    <circle cx="365" cy="380" r="2.5"/>
+    <circle cx="481" cy="455" r="2"/>
+    <circle cx="340" cy="315" r="2"/>
+    <circle cx="205" cy="330" r="1.5"/>
+    <circle cx="395" cy="463" r="2"/>
+
+  </g>
+
+  <!-- Distant Mountains -->
+  <path
+    d="M55 592
+       L130 525
+       L198 570
+       L276 510
+       L365 565
+       L440 510
+       L527 580
+       V660 H55 Z"
+    fill="#162845"
+    opacity="0.85"
+  />
+
+  <!-- Palace -->
+  <g id="palace">
+
+    <!-- Minarets -->
+    <use href="#tower"
+         transform="translate(105 655) scale(.95)"/>
+
+    <use href="#tower"
+         transform="translate(475 655) scale(.95)"/>
+
+    <!-- Main Building -->
+    <rect
+      x="145" y="565"
+      width="290" height="90"
+      fill="#111D39"
+      stroke="#D4B16F"
+      stroke-width="2"
+    />
+
+    <!-- Side Domes -->
+    <path
+      d="M145 565
+         Q145 535 180 520
+         Q215 535 215 565 Z"
+      fill="#243957"
+      stroke="#D4B16F"
+      stroke-width="2"
+    />
+
+    <path
+      d="M365 565
+         Q365 535 400 520
+         Q435 535 435 565 Z"
+      fill="#243957"
+      stroke="#D4B16F"
+      stroke-width="2"
+    />
+
+    <!-- Central Building -->
+    <rect
+      x="225" y="535"
+      width="130" height="120"
+      fill="#152442"
+      stroke="#D4B16F"
+      stroke-width="2"
+    />
+
+    <!-- Main Dome -->
+    <path
+      d="M225 535
+         C205 500 240 477 267 465
+         Q284 456 290 442
+         Q296 456 313 465
+         C340 477 375 500 355 535 Z"
+      fill="#233758"
+      stroke="url(#gold)"
+      stroke-width="3"
+    />
+
+    <!-- Dome Details -->
+    <g
+      fill="none"
+      stroke="#C8A565"
+      stroke-width="1.5"
+    >
+      <path d="M290 445 Q250 490 250 535"/>
+      <path d="M290 445 Q330 490 330 535"/>
+      <path d="M290 445 V535"/>
+      <path d="M290 442 V423"/>
+    </g>
+
+    <circle cx="290" cy="422"
+            r="4" fill="#E8C67F"/>
+
+    <!-- Main Entrance -->
+    <path
+      d="M261 655
+         V600
+         Q290 540 319 600
+         V655 Z"
+      fill="#D9B674"
+      stroke="#F5E1AA"
+      stroke-width="2"
+    />
+
+    <path
+      d="M290 573 V655"
+      stroke="#866337"
+      stroke-width="2"
+    />
+
+    <!-- Windows -->
+    <use href="#window" transform="translate(170 637)"/>
+    <use href="#window" transform="translate(205 637)"/>
+    <use href="#window" transform="translate(375 637)"/>
+    <use href="#window" transform="translate(410 637)"/>
+
+    <!-- Palace Foundation -->
+    <path
+      d="M80 655 H500 M70 662 H510"
+      stroke="#D4B16F"
+      stroke-width="3"
+    />
+
+  </g>
+
+  <!-- Water -->
+  <rect
+    x="65" y="668"
+    width="450" height="80"
+    fill="url(#water)"
+  />
+
+  <!-- Golden Water Reflection -->
+  <g
+    stroke="#D4B16F"
+    stroke-width="2"
+    stroke-linecap="round"
+    opacity="0.65"
+  >
+    <path d="M190 676 H390"/>
+    <path d="M230 684 H350"/>
+    <path d="M245 693 H335"/>
+    <path d="M219 701 H362"/>
+    <path d="M254 710 H326"/>
+    <path d="M270 719 H310"/>
+    <path d="M257 727 H323"/>
+    <path d="M279 736 H301"/>
+    <path d="M100 679 H145"/>
+    <path d="M430 685 H480"/>
+    <path d="M110 704 H160"/>
+    <path d="M405 715 H462"/>
+  </g>
+
+  <!-- Bottom Ornament -->
+  <path
+    d="M150 772 H260 M320 772 H430"
+    stroke="#D4B16F"
+    stroke-width="1.5"
+  />
+
+  <use href="#star"
+       transform="translate(290 772) scale(.9)"/>
+
+  <!-- Author Name -->
+  <text
+    x="290"
+    y="831"
+    text-anchor="middle"
+    direction="rtl"
+    font-family="Noto Nastaliq Urdu, serif"
+    font-size="34"
+    fill="#E7CA91"
+  >
+    مہر آرا سحر
+  </text>
+
+</svg>

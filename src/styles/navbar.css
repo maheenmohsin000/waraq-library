@@ -1,0 +1,566 @@
+/* ========================================
+   WARAQ — PREMIUM NAVIGATION
+======================================== */
+
+.waraq-navbar {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-navigation);
+
+  width: 100%;
+
+  background-color: transparent;
+
+  border-bottom: 1px solid transparent;
+
+  transition:
+    background-color 0.45s ease,
+    border-color 0.45s ease,
+    box-shadow 0.45s ease;
+}
+
+/* Scrolled navbar */
+
+.waraq-navbar.navbar-scrolled {
+  background-color: #f5f0e6;
+
+  border-bottom-color: rgba(180, 154, 101, 0.25);
+
+  box-shadow: 0 5px 30px rgba(28, 25, 23, 0.06);
+}
+
+/* Main container */
+
+.navbar-container {
+  width: 100%;
+  max-width: 1440px;
+
+  min-height: 104px;
+
+  margin-inline: auto;
+  padding-inline: clamp(24px, 5vw, 80px);
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 30px;
+
+  transition: min-height 0.4s var(--ease-premium);
+}
+
+.navbar-scrolled .navbar-container {
+  min-height: 86px;
+}
+
+/* ========================================
+   BRAND LOGO
+======================================== */
+
+.navbar-logo {
+  display: inline-flex;
+  align-items: center;
+
+  gap: 12px;
+
+  flex-shrink: 0;
+
+  color: var(--color-maroon);
+  text-decoration: none;
+}
+
+.navbar-logo img {
+  width: 50px;
+  height: 50px;
+
+  object-fit: contain;
+
+  transition: transform 0.6s var(--ease-premium);
+}
+
+.navbar-logo span {
+  font-family: var(--font-urdu);
+  font-size: 2.5rem;
+  font-weight: 500;
+
+  line-height: 1.9;
+
+  padding-bottom: 8px;
+}
+
+.navbar-logo:hover img {
+  transform: rotate(-8deg) scale(1.08);
+}
+
+/* ========================================
+   DESKTOP NAVIGATION
+======================================== */
+
+.desktop-navigation {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: clamp(28px, 3.3vw, 58px);
+}
+
+.navbar-link {
+  position: relative;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  color: var(--color-ink);
+
+  font-family: var(--font-urdu);
+  font-size: clamp(1rem, 1.15vw, 1.15rem);
+  font-weight: 400;
+
+  line-height: 2.6;
+
+  padding-block: 8px 13px;
+
+  white-space: nowrap;
+  text-decoration: none;
+
+  transition: color 0.35s ease;
+}
+
+/* Golden diamond separators */
+
+.navbar-link:not(:last-child)::before {
+  content: "";
+
+  position: absolute;
+
+  inset-inline-end: calc(
+    clamp(28px, 3.3vw, 58px) / -2
+  );
+
+  top: 50%;
+
+  width: 4px;
+  height: 4px;
+
+  background-color: var(--color-gold);
+
+  transform: translate(-50%, -50%) rotate(45deg);
+
+  opacity: 0.8;
+}
+
+/* Animated underline */
+
+.navbar-link::after {
+  content: "";
+
+  position: absolute;
+
+  bottom: 5px;
+  right: 0;
+
+  width: 100%;
+  height: 1.5px;
+
+  background-color: var(--color-gold);
+
+  transform: scaleX(0);
+  transform-origin: right;
+
+  transition: transform 0.5s var(--ease-premium);
+}
+
+.navbar-link:hover,
+.navbar-link.active {
+  color: var(--color-maroon);
+}
+
+.navbar-link:hover::after,
+.navbar-link.active::after,
+.navbar-link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* ========================================
+   NAVBAR ACTIONS
+======================================== */
+
+.navbar-actions {
+  display: flex;
+  align-items: center;
+
+  gap: 22px;
+
+  flex-shrink: 0;
+}
+
+.navbar-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 46px;
+  height: 46px;
+
+  border-radius: 50%;
+
+  color: var(--color-ink);
+
+  text-decoration: none;
+
+  transition:
+    color 0.35s ease,
+    background-color 0.35s ease,
+    transform 0.4s var(--ease-premium);
+}
+
+.navbar-icon:hover {
+  color: var(--color-maroon);
+
+  background-color: rgba(100, 31, 50, 0.07);
+
+  transform: scale(1.1);
+}
+
+.navbar-separator {
+  width: 1px;
+  height: 28px;
+
+  background-color: var(--color-sand);
+}
+
+/* Contact button */
+
+.navbar-contact {
+  display: flex;
+  align-items: center;
+}
+
+.navbar-contact .btn {
+  min-height: 54px;
+
+  padding: 7px 30px 13px;
+
+  font-size: 1.05rem;
+
+  gap: 18px;
+}
+
+.navbar-contact .btn svg {
+  transition: transform 0.4s var(--ease-premium);
+}
+
+.navbar-contact .btn:hover svg {
+  transform: translate(-3px, -3px);
+}
+
+/* ========================================
+   MOBILE MENU BUTTON
+======================================== */
+
+.mobile-menu-button {
+  display: none;
+
+  align-items: center;
+  justify-content: center;
+
+  width: 48px;
+  height: 48px;
+
+  padding: 0;
+
+  color: var(--color-maroon);
+  background: transparent;
+
+  border: none;
+
+  cursor: pointer;
+}
+
+/* ========================================
+   FULLSCREEN MOBILE NAVIGATION
+======================================== */
+
+.mobile-navigation {
+  position: fixed;
+  inset: 0;
+
+  width: 100%;
+  max-width: none;
+
+  height: 100dvh;
+  max-height: none;
+
+  margin: 0;
+  padding: 0;
+
+  border: none;
+
+  color: var(--color-ivory);
+  background-color: var(--color-maroon);
+
+  overflow-y: auto;
+  overscroll-behavior: contain;
+
+  font-family: var(--font-urdu);
+}
+
+.mobile-navigation[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.mobile-navigation::backdrop {
+  background-color: rgba(28, 25, 23, 0.45);
+}
+
+/* Mobile header */
+
+.mobile-menu-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 18px 7vw;
+
+  border-bottom: 1px solid
+    rgba(216, 194, 148, 0.25);
+}
+
+.mobile-logo {
+  color: var(--color-ivory);
+
+  font-size: 2.4rem;
+
+  line-height: 2;
+
+  text-decoration: none;
+}
+
+.mobile-close-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 50px;
+  height: 50px;
+
+  background-color: transparent;
+
+  color: var(--color-ivory);
+
+  border: 1px solid rgba(245, 240, 230, 0.4);
+  border-radius: 50%;
+
+  transition:
+    transform 0.4s ease,
+    background-color 0.4s ease;
+}
+
+.mobile-close-button:hover {
+  transform: rotate(90deg);
+
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+/* Mobile links */
+
+.mobile-navigation-links {
+  flex: 1;
+
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  padding: 35px 20px 55px;
+}
+
+.mobile-nav-item {
+  position: relative;
+
+  display: inline-block;
+
+  font-family: var(--font-urdu);
+  font-size: clamp(1.4rem, 5vw, 2.2rem);
+
+  line-height: 2.5;
+
+  color: var(--color-ivory);
+
+  text-align: center;
+  text-decoration: none;
+
+  transition:
+    color 0.35s ease,
+    transform 0.4s var(--ease-premium);
+}
+
+.mobile-nav-item.active,
+.mobile-nav-item:hover {
+  color: var(--color-gold-light);
+}
+
+.mobile-nav-item:hover {
+  transform: translateX(-8px);
+}
+
+.mobile-nav-item.active::after {
+  content: "";
+
+  position: absolute;
+
+  right: -22px;
+  top: 50%;
+
+  width: 7px;
+  height: 7px;
+
+  background-color: var(--color-gold-light);
+
+  transform: translateY(-50%) rotate(45deg);
+}
+
+/* ========================================
+   ACCESSIBILITY
+======================================== */
+
+.mobile-navigation :focus-visible {
+  outline: 2px solid var(--color-gold-light);
+  outline-offset: 5px;
+
+  box-shadow: none;
+}
+
+/* ========================================
+   TABLET AND SMALL LAPTOPS
+======================================== */
+
+@media (max-width: 1100px) {
+  .desktop-navigation {
+    display: none;
+  }
+
+  .mobile-menu-button {
+    display: inline-flex;
+  }
+
+  .navbar-container {
+    min-height: 90px;
+  }
+
+  .navbar-actions {
+    gap: 16px;
+  }
+}
+
+/* ========================================
+   MOBILE
+======================================== */
+
+@media (max-width: 767px) {
+  .navbar-container {
+    min-height: 80px;
+
+    padding-inline: 20px;
+
+    gap: 12px;
+  }
+
+  .navbar-scrolled .navbar-container {
+    min-height: 72px;
+  }
+
+  .navbar-logo {
+    gap: 8px;
+  }
+
+  .navbar-logo img {
+    width: 40px;
+    height: 40px;
+  }
+
+  .navbar-logo span {
+    font-size: 2rem;
+  }
+
+  .navbar-contact,
+  .navbar-separator {
+    display: none;
+  }
+
+  .navbar-actions {
+    gap: 8px;
+  }
+
+  .navbar-icon {
+    width: 44px;
+    height: 44px;
+  }
+
+  .mobile-menu-button {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+/* ========================================
+   SMALL MOBILE
+======================================== */
+
+@media (max-width: 375px) {
+  .navbar-container {
+    padding-inline: 14px;
+  }
+
+  .navbar-logo img {
+    width: 34px;
+    height: 34px;
+  }
+
+  .navbar-logo span {
+    font-size: 1.8rem;
+  }
+
+  .navbar-actions {
+    gap: 4px;
+  }
+}
+
+/* ========================================
+   PRINT
+======================================== */
+
+@media print {
+  .waraq-navbar,
+  .mobile-navigation {
+    display: none !important;
+  }
+}
+/* ========================================
+   WARAQ — NAVBAR LAYOUT STABILITY
+======================================== */
+
+.waraq-navbar .navbar-container,
+.waraq-navbar.navbar-scrolled .navbar-container {
+  min-height: 104px;
+  transition: none;
+}
+
+@media screen and (max-width: 1100px) {
+  .waraq-navbar .navbar-container,
+  .waraq-navbar.navbar-scrolled .navbar-container {
+    min-height: 90px;
+  }
+}
+
+@media screen and (max-width: 767px) {
+  .waraq-navbar .navbar-container,
+  .waraq-navbar.navbar-scrolled .navbar-container {
+    min-height: 80px;
+  }
+}

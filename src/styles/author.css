@@ -1,0 +1,941 @@
+/* ==========================================
+   WARAQ — AUTHOR STORYTELLING
+========================================== */
+
+.author-section {
+  position: relative;
+  isolation: isolate;
+
+  width: 100%;
+
+  padding-block: clamp(100px, 10vw, 170px);
+
+  background-color: var(--color-ivory);
+  background-image: url("/images/textures/paper.svg");
+  background-repeat: repeat;
+  background-size: 400px 400px;
+
+  color: var(--color-ink);
+
+  direction: rtl;
+}
+
+/* ==========================================
+   DECORATIVE BACKGROUND
+========================================== */
+
+.author-background {
+  position: absolute;
+  inset: 0;
+
+  overflow: hidden;
+
+  pointer-events: none;
+
+  z-index: -1;
+}
+
+.author-background-circle {
+  position: absolute;
+
+  width: min(65vw, 950px);
+  aspect-ratio: 1;
+
+  top: 8%;
+  left: -15%;
+
+  border: 1px solid rgba(180, 154, 101, 0.16);
+  border-radius: 50%;
+}
+
+.author-background-circle::before,
+.author-background-circle::after {
+  content: "";
+
+  position: absolute;
+
+  border: 1px solid rgba(180, 154, 101, 0.1);
+
+  border-radius: 50%;
+}
+
+.author-background-circle::before {
+  inset: 35px;
+}
+
+.author-background-circle::after {
+  inset: 75px;
+}
+
+/* Oversized background calligraphy */
+
+.author-background-word {
+  position: absolute;
+
+  top: -8%;
+  right: 2%;
+
+  font-family: var(--font-urdu);
+  font-size: clamp(15rem, 28vw, 35rem);
+
+  font-weight: 400;
+  line-height: 1.8;
+
+  color: var(--color-maroon);
+
+  opacity: 0.025;
+
+  user-select: none;
+}
+
+/* ==========================================
+   MAIN EDITORIAL GRID
+========================================== */
+
+.author-container {
+  position: relative;
+
+  width: 100%;
+  max-width: 1480px;
+
+  margin-inline: auto;
+
+  padding-inline: clamp(40px, 6vw, 100px);
+
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1.1fr)
+    minmax(0, 0.9fr);
+
+  align-items: center;
+
+  gap: clamp(65px, 8vw, 135px);
+}
+
+/* ==========================================
+   AUTHOR CONTENT
+========================================== */
+
+.author-content {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+
+  align-items: flex-start;
+
+  min-width: 0;
+
+  text-align: right;
+}
+
+/* Section label */
+
+.author-eyebrow {
+  display: flex;
+  align-items: center;
+
+  gap: 15px;
+
+  margin-bottom: 18px;
+
+  font-family: var(--font-urdu);
+  font-size: 1.05rem;
+
+  line-height: 2.5;
+
+  color: var(--color-maroon);
+}
+
+.author-eyebrow svg {
+  color: var(--color-gold);
+  flex-shrink: 0;
+}
+
+.author-gold-line {
+  display: inline-block;
+
+  width: 65px;
+  height: 1px;
+
+  background-color: var(--color-gold);
+}
+
+/* ==========================================
+   EDITORIAL TYPOGRAPHY
+========================================== */
+
+.author-heading-wrapper {
+  width: 100%;
+}
+
+.author-heading-wrapper h2 {
+  margin: 0;
+
+  font-family: var(--font-urdu);
+
+  font-size: clamp(2.3rem, 3.7vw, 4.2rem);
+  font-weight: 500;
+
+  color: var(--color-maroon);
+
+  line-height: 2.25;
+
+  text-wrap: balance;
+}
+
+.author-content .author-name {
+  margin: 12px 0 20px;
+
+  font-family: var(--font-urdu);
+
+  font-size: clamp(1.5rem, 2vw, 2.1rem);
+  font-weight: 400;
+
+  color: #856531;
+
+  line-height: 2.4;
+}
+
+.author-content .author-introduction,
+.author-content .author-biography {
+  max-width: 650px;
+
+  margin: 0;
+
+  font-family: var(--font-urdu);
+
+  font-size: clamp(1rem, 1.2vw, 1.15rem);
+  font-weight: 400;
+
+  line-height: 2.9;
+
+  color: #51473f;
+
+  text-align: right;
+}
+
+.author-content .author-biography {
+  margin-top: 15px;
+}
+
+/* ==========================================
+   LITERARY QUOTATION
+========================================== */
+
+.author-quotation {
+  position: relative;
+
+  width: 100%;
+
+  margin: 35px 0;
+
+  padding: 12px 28px 15px 15px;
+
+  border: none;
+  border-inline-start: 2px solid var(--color-gold);
+}
+
+.author-quote-icon {
+  position: absolute;
+
+  top: 0;
+  left: 12px;
+
+  color: var(--color-gold);
+
+  opacity: 0.25;
+
+  transform: rotate(180deg);
+}
+
+.author-quotation p {
+  position: relative;
+
+  margin: 0;
+
+  font-family: var(--font-urdu);
+  font-size: clamp(1.05rem, 1.45vw, 1.4rem);
+
+  line-height: 2.8;
+
+  color: var(--color-maroon);
+}
+
+.author-quotation cite {
+  display: block;
+
+  margin-top: 12px;
+
+  color: var(--color-muted);
+
+  font-family: var(--font-urdu);
+  font-size: 0.95rem;
+  font-style: normal;
+
+  line-height: 2.4;
+}
+
+/* ==========================================
+   ANIMATED STATISTICS
+========================================== */
+
+.author-statistics {
+  display: grid;
+
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  width: 100%;
+
+  padding-block: 25px;
+
+  border-top: 1px solid
+    rgba(180, 154, 101, 0.35);
+
+  border-bottom: 1px solid
+    rgba(180, 154, 101, 0.35);
+}
+
+.author-stat-item {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  padding-inline: 10px;
+
+  text-align: center;
+}
+
+.author-stat-item:not(:last-child) {
+  border-inline-end: 1px solid
+    rgba(180, 154, 101, 0.35);
+}
+
+.author-stat-number {
+  display: block;
+
+  font-family: var(--font-urdu);
+
+  font-size: clamp(2.5rem, 3.5vw, 4rem);
+  font-weight: 400;
+
+  line-height: 1.9;
+
+  color: var(--color-maroon);
+
+  font-variant-numeric: tabular-nums;
+}
+
+.author-stat-label {
+  display: block;
+
+  margin-top: 4px;
+
+  font-size: 0.95rem;
+
+  line-height: 2.4;
+
+  color: var(--color-muted);
+}
+
+/* ==========================================
+   BIOGRAPHY CTA
+========================================== */
+
+.author-cta {
+  margin-top: 35px;
+
+  max-width: 100%;
+}
+
+.author-cta .author-button {
+  min-height: 64px;
+
+  padding: 12px 32px 18px;
+
+  gap: 20px;
+
+  font-size: 1rem;
+}
+
+.author-button svg {
+  flex-shrink: 0;
+
+  transition:
+    transform 0.45s var(--ease-premium);
+}
+
+.author-button:hover svg {
+  transform: translate(-5px, -5px);
+}
+
+/* Fictional content disclosure */
+
+.author-demo-note {
+  max-width: 560px;
+
+  margin-top: 22px;
+
+  font-size: 0.85rem;
+
+  color: var(--color-muted);
+
+  line-height: 2.5;
+}
+
+/* ==========================================
+   AUTHOR PORTRAIT
+========================================== */
+
+.author-visual {
+  position: relative;
+
+  width: 100%;
+  min-width: 0;
+
+  padding: 35px 30px 65px;
+}
+
+.author-portrait {
+  position: relative;
+
+  width: 100%;
+
+  margin: 0;
+
+  isolation: isolate;
+}
+
+/* Antique golden frame */
+
+.author-image-frame {
+  position: absolute;
+
+  top: -24px;
+  left: -24px;
+
+  width: 100%;
+  height: 100%;
+
+  border: 1px solid var(--color-gold);
+
+  z-index: -1;
+
+  pointer-events: none;
+}
+
+.author-image-frame::before {
+  content: "";
+
+  position: absolute;
+
+  inset: 8px;
+
+  border: 1px solid rgba(180, 154, 101, 0.32);
+}
+
+/* Decorative frame corner */
+
+.author-frame-corner {
+  position: absolute;
+
+  top: -46px;
+  left: -46px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 46px;
+  height: 46px;
+
+  color: var(--color-gold);
+
+  background-color: var(--color-ivory);
+
+  z-index: 3;
+}
+
+/* ==========================================
+   PORTRAIT PHOTOGRAPH
+========================================== */
+
+.author-image-wrapper {
+  position: relative;
+
+  width: 100%;
+
+  overflow: hidden;
+
+  background-color: var(--color-sand);
+
+  box-shadow:
+    0 15px 35px rgba(47, 30, 20, 0.12),
+    0 35px 75px rgba(47, 30, 20, 0.14);
+}
+
+.author-image-wrapper img {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  filter:
+    saturate(0.92)
+    contrast(1.04);
+}
+
+/* Cinematic portrait lighting */
+
+.author-image-overlay {
+  position: absolute;
+
+  inset: 0;
+
+  background: linear-gradient(
+    0deg,
+    rgba(32, 16, 11, 0.3) 0%,
+    transparent 45%
+  );
+
+  pointer-events: none;
+
+  z-index: 2;
+}
+
+/* ==========================================
+   FLOATING PORTRAIT CAPTION
+========================================== */
+
+.author-image-caption {
+  position: absolute;
+
+  bottom: -35px;
+  right: -28px;
+
+  z-index: 5;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 20px;
+
+  min-width: 240px;
+
+  padding: 20px 30px;
+
+  background-color: var(--color-maroon);
+  color: var(--color-ivory);
+
+  border: 1px solid rgba(216, 194, 148, 0.35);
+
+  box-shadow:
+    0 18px 40px rgba(48, 16, 25, 0.2);
+}
+
+.author-image-caption::before {
+  content: "";
+
+  position: absolute;
+
+  inset: 6px;
+
+  border: 1px solid rgba(216, 194, 148, 0.3);
+
+  pointer-events: none;
+}
+
+.author-image-caption svg {
+  flex-shrink: 0;
+
+  color: var(--color-gold-light);
+}
+
+.author-caption-content {
+  display: flex;
+  flex-direction: column;
+
+  align-items: flex-start;
+
+  gap: 2px;
+}
+
+.author-caption-name {
+  font-family: var(--font-urdu);
+
+  font-size: 1.5rem;
+  font-weight: 400;
+
+  line-height: 2.2;
+}
+
+.author-caption-title {
+  font-family: var(--font-urdu);
+
+  font-size: 0.9rem;
+
+  line-height: 2.3;
+
+  color: var(--color-gold-light);
+}
+
+/* ==========================================
+   AUTHOR LIFE YEARS
+========================================== */
+
+.author-life-years {
+  position: absolute;
+
+  bottom: 20px;
+  left: -48px;
+
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+
+  font-family: var(--font-urdu);
+
+  font-size: 1rem;
+
+  color: var(--color-muted);
+
+  transform: rotate(-90deg);
+  transform-origin: left center;
+}
+
+.author-year-line {
+  width: 45px;
+  height: 1px;
+
+  background-color: var(--color-gold);
+}
+
+/* ==========================================
+   LAPTOP RESPONSIVE
+========================================== */
+
+@media (max-width: 1200px) {
+  .author-container {
+    padding-inline: 55px;
+
+    gap: 60px;
+  }
+
+  .author-heading-wrapper h2 {
+    font-size: 2.8rem;
+  }
+
+  .author-visual {
+    padding-inline: 25px;
+  }
+
+  .author-image-caption {
+    right: -18px;
+
+    min-width: 210px;
+
+    padding: 16px 24px;
+  }
+
+  .author-caption-name {
+    font-size: 1.3rem;
+  }
+
+  .author-stat-label {
+    font-size: 0.85rem;
+  }
+}
+
+/* ==========================================
+   TABLET RESPONSIVE
+========================================== */
+
+@media (max-width: 900px) {
+  .author-section {
+    padding-block: 90px;
+  }
+
+  .author-container {
+    grid-template-columns: 1fr;
+
+    padding-inline: 45px;
+
+    gap: 60px;
+  }
+
+  .author-visual {
+    grid-row: 1;
+
+    width: 100%;
+    max-width: 540px;
+
+    margin-inline: auto;
+  }
+
+  .author-content {
+    align-items: center;
+
+    max-width: 700px;
+
+    margin-inline: auto;
+
+    text-align: center;
+  }
+
+  .author-heading-wrapper h2 {
+    font-size: clamp(2.4rem, 5vw, 3.5rem);
+
+    text-align: center;
+  }
+
+  .author-content .author-introduction,
+  .author-content .author-biography {
+    text-align: center;
+
+    text-wrap: balance;
+  }
+
+  .author-quotation {
+    text-align: right;
+  }
+
+  .author-demo-note {
+    text-align: center;
+  }
+
+  .author-background-word {
+    font-size: 18rem;
+
+    top: 35%;
+  }
+}
+
+/* ==========================================
+   MOBILE RESPONSIVE
+========================================== */
+
+@media (max-width: 600px) {
+  .author-section {
+    padding-block: 65px;
+  }
+
+  .author-container {
+    padding-inline: 22px;
+
+    gap: 40px;
+  }
+
+  .author-visual {
+    max-width: 400px;
+
+    padding: 25px 20px 45px;
+  }
+
+  .author-image-frame {
+    top: -15px;
+    left: -15px;
+  }
+
+  .author-image-frame::before {
+    inset: 5px;
+  }
+
+  .author-frame-corner {
+    top: -31px;
+    left: -31px;
+
+    width: 34px;
+    height: 34px;
+  }
+
+  .author-frame-corner svg {
+    width: 23px;
+    height: 23px;
+  }
+
+  .author-image-caption {
+    bottom: -24px;
+    right: -12px;
+
+    min-width: 180px;
+
+    gap: 12px;
+
+    padding: 12px 20px;
+  }
+
+  .author-image-caption svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .author-caption-name {
+    font-size: 1.2rem;
+  }
+
+  .author-caption-title {
+    font-size: 0.8rem;
+  }
+
+  .author-life-years {
+    display: none;
+  }
+
+  .author-eyebrow {
+    gap: 10px;
+
+    margin-bottom: 10px;
+
+    font-size: 0.9rem;
+  }
+
+  .author-gold-line {
+    width: 38px;
+  }
+
+  .author-heading-wrapper h2 {
+    font-size: clamp(1.9rem, 7vw, 2.6rem);
+
+    line-height: 2.3;
+  }
+
+  .author-content .author-name {
+    margin: 8px 0 16px;
+
+    font-size: 1.45rem;
+  }
+
+  .author-content .author-introduction,
+  .author-content .author-biography {
+    font-size: 0.98rem;
+
+    line-height: 2.7;
+  }
+
+  .author-content .author-biography {
+    margin-top: 12px;
+  }
+
+  .author-quotation {
+    margin: 28px 0;
+
+    padding: 8px 18px 12px 8px;
+  }
+
+  .author-quotation p {
+    font-size: 1.05rem;
+
+    line-height: 2.7;
+  }
+
+  .author-quotation cite {
+    font-size: 0.85rem;
+  }
+
+  .author-quote-icon {
+    width: 28px;
+    height: 28px;
+  }
+
+  .author-statistics {
+    padding-block: 18px;
+  }
+
+  .author-stat-item {
+    padding-inline: 5px;
+  }
+
+  .author-stat-number {
+    font-size: 2.2rem;
+
+    line-height: 1.9;
+  }
+
+  .author-stat-label {
+    font-size: 0.8rem;
+
+    line-height: 2.3;
+
+    text-wrap: balance;
+  }
+
+  .author-cta {
+    margin-top: 28px;
+  }
+
+  .author-cta .author-button {
+    min-height: 56px;
+
+    padding: 9px 22px 15px;
+
+    gap: 12px;
+
+    font-size: 0.92rem;
+  }
+
+  .author-demo-note {
+    margin-top: 18px;
+
+    font-size: 0.8rem;
+
+    line-height: 2.5;
+  }
+
+  .author-background-circle {
+    width: 110vw;
+
+    left: -40%;
+  }
+
+  .author-background-word {
+    font-size: 12rem;
+
+    opacity: 0.02;
+  }
+}
+
+/* ==========================================
+   EXTRA SMALL DEVICES
+========================================== */
+
+@media (max-width: 350px) {
+  .author-container {
+    padding-inline: 16px;
+  }
+
+  .author-heading-wrapper h2 {
+    font-size: 1.8rem;
+  }
+
+  .author-stat-number {
+    font-size: 1.9rem;
+  }
+
+  .author-stat-label {
+    font-size: 0.75rem;
+  }
+
+  .author-cta .author-button {
+    padding-inline: 16px;
+
+    font-size: 0.85rem;
+  }
+}
+
+/* ==========================================
+   ACCESSIBILITY
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .author-button:hover svg {
+    transform: none;
+  }
+}
