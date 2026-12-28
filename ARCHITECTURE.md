@@ -84,3 +84,50 @@
 - No TypeScript.
 - No WordPress.
 - No website builders.
+## Future Architecture
+
+### 1. Database Integration
+
+- Introduce a catalog layer for books, poetry and authors.
+- Migrate local data to PostgreSQL or a CMS.
+- Preserve existing book IDs and public URLs.
+
+### 2. Multiple Authors
+
+- Support multiple author profiles.
+- Associate books and poetry with authors.
+- Add author-specific collection pages.
+
+### 3. User Accounts
+
+- Introduce optional authentication.
+- Preserve guest reading functionality.
+- Synchronize bookmarks and reading progress.
+- Migrate local data with user consent.
+- Prevent duplicate bookmarks and enforce data ownership.
+
+### 4. Advanced Search
+
+- Support Urdu and Roman Urdu queries.
+- Add author, category and genre filters.
+- Introduce indexed search for larger collections.
+
+### 5. Content Management
+
+- Create a protected administration dashboard.
+- Support book and poetry management.
+- Add secure PDF and cover uploads.
+
+### 6. Scalability
+
+- Use CDN-backed asset delivery.
+- Introduce appropriate caching strategies.
+- Monitor application performance and errors.
+
+### 7. Migration Strategy
+
+- Implement changes incrementally.
+- Maintain existing routes and functionality.
+- Test desktop and mobile experiences.
+- Back up data before migrations.
+- Maintain a rollback plan for production releases.
